@@ -19,8 +19,15 @@ df["mean4"] = df["INF_ALL"].shift(1).rolling(4).mean()
 df["week_sin"] = np.sin(2 * np.pi * df["ISO_WEEK"] / 52)
 df["week_cos"] = np.cos(2 * np.pi * df["ISO_WEEK"] / 52)
 
+# set this to False to run the baseline without wind
+use_wind = True
+
 features = ["lag1", "lag2", "mean4", "positivity_rate", "week_sin", "week_cos",
-            "temperature_C", "humidity_pct", "wind_speed_ms"]
+            "temperature_C", "humidity_pct"]
+if use_wind:
+    features.append("wind_speed_ms")
+
+print("features:", features)
 df = df.dropna(subset=features)
 
 is_test = df["ISO_WEEKSTARTDATE"] > train["ISO_WEEKSTARTDATE"].max()

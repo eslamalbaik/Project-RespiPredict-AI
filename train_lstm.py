@@ -13,7 +13,14 @@ train = pd.read_csv("Data Set/flu_train.csv", parse_dates=["ISO_WEEKSTARTDATE"])
 test = pd.read_csv("Data Set/flu_test.csv", parse_dates=["ISO_WEEKSTARTDATE"])
 df = pd.concat([train, test], ignore_index=True)
 
-features = ["INF_ALL", "positivity_rate", "temperature_C", "humidity_pct", "wind_speed_ms"]
+# set this to False to run the baseline without wind
+use_wind = True
+
+features = ["INF_ALL", "positivity_rate", "temperature_C", "humidity_pct"]
+if use_wind:
+    features.append("wind_speed_ms")
+
+print("features:", features)
 
 # fit the scaler on the training rows only, so the test weeks don't affect the scale
 scaler = MinMaxScaler()
