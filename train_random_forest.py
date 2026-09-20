@@ -1,68 +1,50 @@
-"""Train Random Forest baseline on the real WHO influenza series (doc 3.6.2).
+# Random Forest model for predicting the weekly flu cases.
 
-Same chronological train/test split as LSTM/ARIMA (398/100 weeks). Rebuilds
-lag/rolling features from the RAW INF_ALL counts (no leaky full-series
-scaling - trees don't need scaling anyway). Adds a real temporal feature RF
-needs but LSTM gets for free from sequence order: cyclical week-of-year
-encoding (week_sin/week_cos), since RF has no memory of ordering.
-"""
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-train_df = pd.read_csv("Data Set/flu_train_real.csv", parse_dates=["ISO_WEEKSTARTDATE"])
-test_df = pd.read_csv("Data Set/flu_test_real.csv", parse_dates=["ISO_WEEKSTARTDATE"])
-full = pd.concat([train_df, test_df], ignore_index=True).sort_values("ISO_WEEKSTARTDATE").reset_index(drop=True)
+train = pd.read_csv("Data Set/flu_train.csv", parse_dates=["ISO_WEEKSTARTDATE"])
+test = pd.read_csv("Data Set/flu_test.csv", parse_dates=["ISO_WEEKSTARTDATE"])
 
-full["cases_lag1_raw"] = full["INF_ALL"].shift(1)
-full["cases_lag4_raw"] = full["INF_ALL"].shift(4)
-full["cases_lag8_raw"] = full["INF_ALL"].shift(8)
-full["cases_roll4_raw"] = full["INF_ALL"].rolling(4).mean()
-full["week_sin"] = np.sin(2 * np.pi * full["ISO_WEEK"] / 52)
-full["week_cos"] = np.cos(2 * np.pi * full["ISO_WEEK"] / 52)
+# the lag features need the weeks before, so we build them on the full series
+# and split again afterwards
+df = pd.concat([train, test], ignore_index=True)
+df["lag1"] = df["INF_ALL"].shift(1)
+df["lag2"] = df["INF_ALL"].shift(2)
+df["mean4"] = df["INF_ALL"].shift(1).rolling(4).mean()
 
-feature_cols = ["cases_lag1_raw", "cases_lag4_raw", "cases_lag8_raw", "cases_roll4_raw",
-                 "positivity_rate", "rsv_surveillance_active", "temperature_C", "humidity_%",
-                 "week_sin", "week_cos"]
-full = full.dropna(subset=feature_cols).reset_index(drop=True)
+# week number as sin and cos so week 52 and week 1 are close to each other
+df["week_sin"] = np.sin(2 * np.pi * df["ISO_WEEK"] / 52)
+df["week_cos"] = np.cos(2 * np.pi * df["ISO_WEEK"] / 52)
 
-n_train = len(train_df)
-is_test = full["ISO_WEEKSTARTDATE"] > train_df["ISO_WEEKSTARTDATE"].max()
+features = ["lag1", "lag2", "mean4", "positivity_rate", "week_sin", "week_cos",
+            "temperature_C", "humidity_pct", "wind_speed_ms"]
+df = df.dropna(subset=features)
 
-X_train = full.loc[~is_test, feature_cols]
-y_train = full.loc[~is_test, "INF_ALL"]
-X_test = full.loc[is_test, feature_cols]
-y_test = full.loc[is_test, "INF_ALL"]
-print(f"Rows -> train: {len(X_train)}, test: {len(X_test)}")
+is_test = df["ISO_WEEKSTARTDATE"] > train["ISO_WEEKSTARTDATE"].max()
+x_train = df.loc[~is_test, features]
+y_train = df.loc[~is_test, "INF_ALL"]
+x_test = df.loc[is_test, features]
+y_test = df.loc[is_test, "INF_ALL"]
 
-model = RandomForestRegressor(
-    n_estimators=300,
-    max_depth=8,
-    min_samples_leaf=3,
-    random_state=42,
-    n_jobs=-1,
-)
-model.fit(X_train, y_train)
-preds = model.predict(X_test)
+model = RandomForestRegressor(n_estimators=300, max_depth=8, min_samples_leaf=3, random_state=42)
+model.fit(x_train, y_train)
+pred = model.predict(x_test)
 
-mae = mean_absolute_error(y_test, preds)
-rmse = np.sqrt(mean_squared_error(y_test, preds))
-r2 = r2_score(y_test, preds)
+print("MAE ", round(mean_absolute_error(y_test, pred), 2))
+print("RMSE", round(np.sqrt(mean_squared_error(y_test, pred)), 2))
+print("R2  ", round(r2_score(y_test, pred), 4))
 
-print()
-print("=== Random Forest test performance (real INF_ALL scale) ===")
-print(f"MAE:  {mae:.2f} cases/week")
-print(f"RMSE: {rmse:.2f} cases/week")
-print(f"R2:   {r2:.4f}")
-print()
-print("Feature importances:")
-for name, imp in sorted(zip(feature_cols, model.feature_importances_), key=lambda x: -x[1]):
-    print(f"  {name:<24s} {imp:.3f}")
+print("\nfeature importance:")
+importance = pd.Series(model.feature_importances_, index=features).sort_values(ascending=False)
+for name, value in importance.items():
+    print(f"  {name:16s} {value:.4f}")
 
-pd.DataFrame({
-    "date": full.loc[is_test, "ISO_WEEKSTARTDATE"],
-    "actual_INF_ALL": y_test.to_numpy(),
-    "predicted_INF_ALL": preds,
-}).to_csv("Data Set/rf_test_predictions.csv", index=False)
-print("Saved: Data Set/rf_test_predictions.csv")
+out = pd.DataFrame({
+    "date": df.loc[is_test, "ISO_WEEKSTARTDATE"],
+    "actual": y_test,
+    "predicted": pred,
+})
+out.to_csv("Data Set/rf_predictions.csv", index=False)
