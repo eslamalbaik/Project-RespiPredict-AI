@@ -269,8 +269,11 @@ for i, yr in enumerate(years):
     ws_y.cell(row=r, column=2, value=f"=COUNTIF({rng},$A{r})")
     ws_y.cell(row=r, column=3,
               value=f"=SUMIF({rng},$A{r},Modeling_Dataset!${inf_col}$2:${inf_col}${n_model_rows})")
+    # SUMPRODUCT(MAX(...)) rather than MAXIFS: MAXIFS needs Excel 2019+, this works everywhere
+    # and needs no array entry.
     ws_y.cell(row=r, column=4,
-              value=f"=_xlfn.MAXIFS(Modeling_Dataset!${inf_col}$2:${inf_col}${n_model_rows},{rng},$A{r})")
+              value=f"=SUMPRODUCT(MAX(({rng}=$A{r})"
+                    f"*Modeling_Dataset!${inf_col}$2:${inf_col}${n_model_rows}))")
     ws_y.cell(row=r, column=5,
               value=f"=AVERAGEIFS(Modeling_Dataset!${pos_col}$2:${pos_col}${n_model_rows},{rng},$A{r})")
     ws_y.cell(row=r, column=6,
