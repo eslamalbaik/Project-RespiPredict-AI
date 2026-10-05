@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تقرير النقاط الحمراء — RespiPredict-AI</title>
+<style>
+  @font-face { font-family: "Noto Naskh Arabic"; font-weight: 400;
+               src: url("fonts/NotoNaskhArabic-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Noto Naskh Arabic"; font-weight: 700;
+               src: url("fonts/NotoNaskhArabic-Bold.ttf") format("truetype"); }
+
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+
+  :root {
+    --navy: #1f4e79;
+    --navy-light: #2e75b6;
+    --red: #c00000;
+    --green: #1e7145;
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --rule: #d4d4d4;
+    --band: #eef4fa;
+    --warn: #fff6e5;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Naskh Arabic", "FreeSerif", serif;
+    color: var(--ink); font-size: 10.5pt; line-height: 1.85;
+    margin: 0; direction: rtl;
+  }
+  .latin { font-family: "DejaVu Sans", sans-serif; direction: ltr; unicode-bidi: embed; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; direction: ltr;
+         unicode-bidi: embed; background: #f4f6f8; padding: 1px 4px; border-radius: 3px; }
+
+  /* ---------- cover ---------- */
+  .cover { text-align: center; padding-top: 28mm; page-break-after: always; }
+  .cover .uni { font-size: 11pt; color: var(--muted); line-height: 2.1; }
+  .cover h1 { font-size: 24pt; color: var(--navy); margin: 14mm 0 4mm; line-height: 1.5; }
+  .cover .sub { font-size: 13pt; color: var(--red); font-weight: 700; margin-bottom: 12mm; }
+  .cover .project { font-size: 11.5pt; color: var(--ink); line-height: 2; }
+  .cover .rule { width: 55mm; height: 3px; background: var(--navy); margin: 8mm auto; }
+  .cover .meta { margin-top: 18mm; font-size: 10pt; color: var(--muted); }
+  .cover .badge { display: inline-block; border: 1.5px solid var(--navy); color: var(--navy);
+                  border-radius: 4px; padding: 3mm 7mm; font-size: 10.5pt; margin-top: 6mm; }
+
+  /* ---------- structure ---------- */
+  h2 { font-size: 15pt; color: #fff; background: var(--navy); padding: 3mm 5mm;
+       border-radius: 4px; margin: 0 0 5mm; line-height: 1.6; }
+  h3 { font-size: 12pt; color: var(--navy); margin: 7mm 0 2mm;
+       border-right: 4px solid var(--navy-light); padding-right: 3mm; }
+  section { page-break-before: always; }
+  section.first { page-break-before: avoid; }
+  p { margin: 0 0 3mm; text-align: justify; }
+
+  .q { background: var(--band); border-right: 5px solid var(--red);
+       padding: 3mm 5mm; margin: 0 0 5mm; border-radius: 3px; }
+  .q .lbl { color: var(--red); font-weight: 700; font-size: 9.5pt; display: block; margin-bottom: 1mm; }
+  .q .txt { font-size: 11pt; }
+
+  .answer { border: 1px solid var(--green); border-right: 5px solid var(--green);
+            background: #f2f9f5; padding: 3mm 5mm; margin: 4mm 0; border-radius: 3px; }
+  .answer .lbl { color: var(--green); font-weight: 700; font-size: 9.5pt; display: block; }
+
+  .say { background: var(--warn); border: 1px dashed #d9a200; padding: 3mm 5mm;
+         border-radius: 3px; margin: 5mm 0 0; font-size: 10pt; }
+  .say .lbl { font-weight: 700; color: #9a6b00; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4mm 0; font-size: 9.5pt;
+          page-break-inside: avoid; }
+  th { background: var(--navy); color: #fff; font-weight: 700; padding: 2.2mm 3mm;
+       text-align: right; border: 1px solid var(--navy); }
+  td { border: 1px solid var(--rule); padding: 2.2mm 3mm; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f7fafd; }
+  td.num, th.num { text-align: center; font-family: "DejaVu Sans", sans-serif; direction: ltr; }
+  td.strong { font-weight: 700; color: var(--navy); }
+
+  ul, ol { margin: 0 0 3mm; padding-right: 6mm; }
+  li { margin-bottom: 1.5mm; }
+
+  .note { font-size: 9pt; color: var(--muted); border-top: 1px solid var(--rule);
+          padding-top: 2mm; margin-top: 4mm; }
+  .kpi-row { display: flex; gap: 4mm; margin: 4mm 0; }
+  .kpi { flex: 1; border: 1px solid var(--rule); border-top: 3px solid var(--navy-light);
+         border-radius: 4px; padding: 3mm; text-align: center; }
+  .kpi .v { font-size: 17pt; font-weight: 700; color: var(--navy);
+            font-family: "DejaVu Sans", sans-serif; display: block; }
+  .kpi .k { font-size: 8.5pt; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="uni">
+    المملكة العربية السعودية · وزارة التعليم<br>
+    جامعة القصيم — كلية الحاسب · قسم تقنية المعلومات
+  </div>
+  <div class="rule"></div>
+  <h1>تقرير النقاط الحمراء</h1>
+  <div class="sub">إجابات تقنية على ملاحظات المشرف حول الديتاسيت (v1 ← v2)</div>
+  <div class="project">
+    <div>المشروع</div>
+    <div class="latin" style="font-size:11pt; margin-top:2mm; font-weight:700;">
+      AI-Powered Predictive Model for Early Detection and Personalized Management
+      of Seasonal Respiratory Illnesses in Saudi Arabia</div>
+  </div>
+  <div class="badge">أربع نقاط حمراء · الإجابة بالدليل الرقمي لا بالوصف</div>
+  <div class="meta">
+    المشرف: د. صالح البهلي &nbsp;·&nbsp; أكتوبر 2026<br>
+    كل رقم في هذا التقرير مُستخرَج بتشغيل فعلي على البيانات، وقابل لإعادة الإنتاج عبر:
+    <br><code>python build_dataset_v2.py &amp;&amp; python train_models_v2.py</code>
+  </div>
+</div>
+
+<!-- ============================ النقطة 1 ============================ -->
+<section class="first">
+<h2>النقطة الأولى: كيف تُعالَج الأسابيع المفقودة؟</h2>
+
+<div class="q">
+  <span class="lbl">سؤال المشرف</span>
+  <span class="txt">كيف بتعالجون الأسابيع المفقودة؟</span>
+</div>
+
+<div class="answer">
+  <span class="lbl">الجواب المختصر</span>
+  فرّقنا بين نوعين مختلفين من «المفقود»: صفّ غائب كليًا من الملف، وخلية فارغة داخل صفّ موجود.
+  النوع الأول يُعالَج بمنطق التقويم الزمني، والثاني بمنطق دلالة العمود. الأسابيع الغائبة تُدرَج
+  كصفوف فارغة <code>NaN</code> للحفاظ على شبكة التأخيرات، و<strong>الهدف لا يُستنبَط إطلاقًا</strong>.
+</div>
+
+<h3>١. تصنيف المفقود</h3>
+<table>
+  <thead><tr><th style="width:26%">النوع</th><th>التعريف</th><th class="num" style="width:22%">العدد في بياناتنا</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">صفّ غائب<br><span class="latin">missing row</span></td>
+        <td>الأسبوع غير موجود أصلًا في تصدير منظمة الصحة العالمية</td>
+        <td class="num">101 أسبوعًا في 2015–2016<br>+ <strong>3 أسابيع في 2020</strong></td></tr>
+    <tr><td class="strong">خلية فارغة<br><span class="latin">missing value</span></td>
+        <td>الصف موجود لكن قيمة العمود فارغة</td>
+        <td class="num">47 في <code>INF_ALL</code><br>2 في <code>SPEC_PROCESSED_NB</code></td></tr>
+  </tbody>
+</table>
+<p>معالجة النوعين بالطريقة نفسها خطأ منهجي: الأول نقص في <em>الزمن</em>، والثاني نقص في <em>القياس</em>.</p>
+
+<h3>٢. المعالجة المعتمدة — ثلاث خطوات</h3>
+<p><strong>(أ) حذف 2015 و2016 كاملتين — قرار نطاق لا تعويض.</strong>
+الملف الأصلي يحتوي <strong>3 صفوف فقط</strong> في هاتين السنتين
+(<span class="latin">2015-W6, 2016-W36, 2016-W52</span>) من أصل 104 أسابيع. ثلاثة صفوف متناثرة
+ليست سلسلة زمنية، ولا يصحّ حساب تأخير أو متوسط متحرك عليها. السلسلة تبدأ من
+<span class="latin">2017-W01</span>.</p>
+
+<p><strong>(ب) إعادة الفهرسة على تقويم أسبوعي متصل، دون حذف الصف الناقص.</strong>
+السبب تقني وجوهري: لو حُذف الصف الغائب لصار <code>lag1</code> يعني «قبل أسبوعين» في محيط الفجوة
+دون أن يعلم النموذج — أي <strong>إفساد صامت لمعنى كل الخصائص المُزاحة</strong>. إدراج الأسبوع
+كصفّ <code>NaN</code> يحفظ تباعد الشبكة ويجعل الفجوة ظاهرة بدل أن تختفي.</p>
+
+<p><strong>(ج) الهدف لا يُستنبَط، والصفوف المتأثرة تُستبعَد وتُحتسَب علنًا:</strong></p>
+<table>
+  <thead><tr><th>المرحلة</th><th class="num" style="width:22%">عدد الأسابيع</th></tr></thead>
+  <tbody>
+    <tr><td>الأسابيع في التقويم المتصل <span class="latin">2017-W01 → 2026-W28</span></td><td class="num">498</td></tr>
+    <tr><td>منها هدف معروف</td><td class="num">493</td></tr>
+    <tr><td>مستبعَدة: هدف مجهول</td><td class="num">5</td></tr>
+    <tr><td>مستبعَدة: خصائص ناقصة (إحماء 52 أسبوعًا + محيط فجوة 2020)</td><td class="num">66</td></tr>
+    <tr><td class="strong">صالحة للنمذجة</td><td class="num"><strong>427</strong> (341 تدريب / 86 اختبار)</td></tr>
+  </tbody>
+</table>
+
+<h3>٣. بدائل دُرِست ورُفضت</h3>
+<table>
+  <thead><tr><th style="width:34%">البديل</th><th>سبب الرفض</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">استنباط خطي للهدف <span class="latin">(interpolate)</span></td>
+        <td>تدريب النموذج على قيم اختُرعت ثم قياس دقته عليها = اختراع دقة لا قياسها</td></tr>
+    <tr><td class="strong">تكرار آخر قيمة <span class="latin">(ffill)</span></td>
+        <td>يصنع خطًا مستويًا كاذبًا في فترة كانت شديدة التقلّب فعلًا</td></tr>
+    <tr><td class="strong">تعويض بمتوسط الأسبوع الموسمي</td>
+        <td>يفترض موسمًا طبيعيًا في 2020 — وهي بالذات السنة التي انهار فيها الرصد</td></tr>
+    <tr><td class="strong">حذف الصف نهائيًا</td>
+        <td>يفسد تباعد التأخيرات كما شُرح في الخطوة (ب)</td></tr>
+  </tbody>
+</table>
+
+<div class="say"><span class="lbl">ما يُقال في الاجتماع:</span>
+فرّقنا بين الصفّ الغائب والخلية الفارغة. أدرجنا الأسابيع الغائبة كـ <span class="latin">NaN</span>
+حفاظًا على شبكة التأخيرات، لم نستنبط الهدف إطلاقًا، واستبعدنا 71 أسبوعًا من 498 بمحاسبة معلنة
+فبقي 427 أسبوعًا صالحًا.</div>
+</section>
+
+<!-- ============================ النقطة 2 ============================ -->
+<section>
+<h2>النقطة الثانية: لماذا تحوّلت القيم المفقودة في INF_ALL إلى صفر؟</h2>
+
+<div class="q">
+  <span class="lbl">سؤال المشرف</span>
+  <span class="txt">ليش تم تحويل الـ missing في <span class="latin">Inf_All</span> إلى
+  <span class="latin">zero</span>؟ ما تلاحظون أنه راح يعطي مؤشر أن كل هالفترات ما فيه ولا حالة إنفلونزا؟</span>
+</div>
+
+<div class="answer">
+  <span class="lbl">الجواب المختصر</span>
+  الصفر <strong>مُثبَت حسابيًا لا مفترَض</strong>: منظمة الصحة تنشر عمودًا مستقلًا
+  <code>INF_NEGATIVE</code>، وحيث يساوي عدد العينات المعالجة فإن كل عينة كانت سالبة ⇒ الإيجابيات صفر
+  يقينًا. أما الشق الثاني من السؤال فصحيح تمامًا، وحلّه ليس في التعويض بل في
+  <strong>تغيير الهدف نفسه</strong>.
+</div>
+
+<h3>١. الهوية المحاسبية التي تحسم السؤال</h3>
+<p style="text-align:center; font-size:12pt; direction:ltr" class="latin">
+  <strong>INF_ALL + INF_NEGATIVE = SPEC_PROCESSED_NB</strong></p>
+<p>هذه الهوية تتحقق في <strong>425 من 451</strong> صفًّا كاملًا، أي <strong>94.2%</strong> من الصفوف
+القابلة للاختبار. وبتطبيقها على الخلايا الفارغة:</p>
+
+<table>
+  <thead><tr><th>الحالة</th><th class="num" style="width:14%">العدد</th><th style="width:38%">القرار المتَّخذ</th></tr></thead>
+  <tbody>
+    <tr><td><code>INF_ALL</code> فارغ و<code>INF_NEGATIVE = SPEC_PROCESSED_NB</code><br>
+            ⇒ كل العينات سالبة ⇒ الإيجابيات صفر يقينًا</td>
+        <td class="num"><strong>45</strong></td>
+        <td>صفر + علم <code>inf_all_zero_inferred = 1</code></td></tr>
+    <tr><td><code>INF_ALL</code> فارغ و<code>INF_NEGATIVE</code> فارغ أيضًا ⇒ مجهول حقيقي</td>
+        <td class="num"><strong>2</strong><br><span class="latin">2020 W30, W31</span></td>
+        <td>يبقى <code>NaN</code> — لا يُحوَّل لصفر ولا يُستنبَط، والصف مستبعَد من التدريب والتقييم</td></tr>
+    <tr><td>المجموع</td><td class="num">47</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p><strong>مثال يُذكر حرفيًا:</strong> أسبوع 13 من 2020 →
+<code>SPEC_PROCESSED = 92</code> و<code>INF_NEGATIVE = 92</code>. اثنتان وتسعون عينة فُحصت وكلها
+سالبة ⇒ عدد الإيجابيات صفر. هذا <em>استنتاج من البيانات</em> وليس تعويضًا إحصائيًا.</p>
+
+<h3>٢. ملاحظة المشرف صحيحة: المشكلة في الهدف لا في التعويض</h3>
+<p>العدد الخام <code>INF_ALL</code> يخلط ظاهرتين مختلفتين تمامًا:</p>
+<ul>
+  <li><strong>صفر وبائي حقيقي:</strong> صفر إيجابية من 92 عينة ⇒ إشارة قوية وذات معنى.</li>
+  <li><strong>صفر بلا معلومة:</strong> صفر إيجابية من <strong>عينة واحدة إلى ثلاث</strong> ⇒ لا يدل
+      على غياب المرض بل على <em>توقف الفحص</em>.</li>
+</ul>
+
+<div class="kpi-row">
+  <div class="kpi"><span class="v">27</span><span class="k">أسبوعًا صفريًا في 2020</span></div>
+  <div class="kpi"><span class="v">13</span><span class="k">أسبوعًا صفريًا في 2021</span></div>
+  <div class="kpi"><span class="v">1 – 1373</span><span class="k">نطاق العينات المعالجة أسبوعيًا</span></div>
+  <div class="kpi"><span class="v">32</span><span class="k">أسبوعًا بأقل من 30 عينة</span></div>
+</div>
+
+<h3>٣. الحل المطبَّق (وهو عين ما أوصى به المشرف في نقطة الـ Target)</h3>
+<ol>
+  <li><strong>الهدف صار</strong> <code>positivity_rate = INF_ALL / SPEC_PROCESSED_NB</code> — يطبّع
+      جهد الرصد، ولهذا تنشر المنظمة البسط والمقام معًا.</li>
+  <li><strong>أوزان بينومية في التدريب:</strong> وزن الأسبوع = عدد عيناته. أسبوع بـ 1373 عينة يأخذ
+      وزنًا يوازي 1373، وأسبوع بثلاث عينات يأخذ 3 — فيميّز النموذج بين الصفرين بدل اعتبارهما سواء.</li>
+  <li><strong>علم <code>low_denominator</code></strong> للأسابيع ذات أقل من 30 عينة (32 أسبوعًا)
+      لعزل نتائجها في التقييم.</li>
+  <li><strong>علم <code>inf_all_zero_inferred</code></strong> باقٍ في البيانات: الصفر المُستنتج ليس
+      كالصفر المُبلَّغ مباشرة، والنموذج يرى الفرق.</li>
+</ol>
+
+<div class="say"><span class="lbl">ما يُقال في الاجتماع:</span>
+لم نفترض الصفر بل أثبتناه عبر <span class="latin">INF_NEGATIVE</span>، والهوية تتحقق في 94.2%،
+و45 من 47 خلية فارغة كانت كل عيناتها سالبة. وملاحظتك عن الانطباع المضلِّل صحيحة — ولهذا انتقلنا
+إلى النسبة مع وزن بعدد العينات.</div>
+</section>
+
+<!-- ============================ النقطة 3 ============================ -->
+<section>
+<h2>النقطة الثالثة: الأسابيع الثلاثة المفقودة في 2020</h2>
+
+<div class="q">
+  <span class="lbl">سؤال المشرف</span>
+  <span class="txt">فيه ثلاثة أسابيع في 2020 غير موجودة، كيف تعاملتوا معها؟</span>
+</div>
+
+<div class="answer">
+  <span class="lbl">الجواب المختصر</span>
+  الأسابيع هي <span class="latin">2020-W32, W34, W35</span> — انقطاع <strong>متقطّع</strong> لا متصل.
+  أُدرجت كصفوف <code>NaN</code>، ولم يُستنبَط الهدف فيها، واستُبعدت كذلك الصفوف التي تقع نوافذ
+  تأخيرها داخل الفجوة. وهذا <strong>تصحيح لسلوك v1</strong> الذي كان يستنبطها خطيًا.
+</div>
+
+<h3>١. تحديدها بالاسم والتاريخ</h3>
+<table>
+  <thead><tr><th class="num" style="width:26%">الأسبوع <span class="latin">ISO</span></th>
+             <th class="num" style="width:26%">تاريخ بداية الأسبوع</th>
+             <th>السياق</th></tr></thead>
+  <tbody>
+    <tr><td class="num">2020-W32</td><td class="num">2020-08-03</td><td rowspan="3">
+        الأسابيع المحيطة (<span class="latin">W30, W31, W33, W36</span>) فيها
+        <strong>عينة واحدة فقط</strong> أسبوعيًا — أي أن الرصد نفسه كان متوقفًا تقريبًا، لا أن
+        البيانات ضاعت فقط</td></tr>
+    <tr><td class="num">2020-W34</td><td class="num">2020-08-17</td></tr>
+    <tr><td class="num">2020-W35</td><td class="num">2020-08-24</td></tr>
+  </tbody>
+</table>
+<p><strong>لاحظ النمط:</strong> الأسبوع 33 موجود بينما 32 و34 و35 غائبة ⇒ انقطاع تبليغ متقطّع في
+ذروة الإغلاق، وليس انقطاعًا متصلًا. هذا يرجّح خللًا في التبليغ لا في المرض.</p>
+
+<h3>٢. الفرق بين v1 وما هو معتمد الآن</h3>
+<table>
+  <thead><tr><th style="width:22%">الجانب</th><th style="width:39%">v1 (القديم)</th><th>المعتمد الآن (v2)</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">الصفوف</td><td>استنباط خطي لكل الأعمدة من الجارين</td>
+        <td>تُدرَج كصفوف <code>NaN</code></td></tr>
+    <tr><td class="strong">الهدف</td><td>قيمة مُستنبَطة تدخل التدريب والتقييم</td>
+        <td><strong>لا يُستنبَط إطلاقًا</strong> — الصف مستبعَد</td></tr>
+    <tr><td class="strong">الخصائص المُزاحة</td><td>لم تُفحَص</td>
+        <td>أي صف تقع إحدى خصائصه المُزاحة داخل الفجوة يُستبعَد أيضًا</td></tr>
+    <tr><td class="strong">التوثيق</td><td>سطر في التعليقات</td>
+        <td>محاسبة رقمية تُخرَج آليًا مع كل تشغيل</td></tr>
+  </tbody>
+</table>
+
+<h3>٣. المبدأ الفاصل</h3>
+<p>الاستنباط مقبول لـ <strong>خصيصة مساعدة</strong> (قيمة إدخال يمكن تقديرها)، ومرفوض لـ
+<strong>الهدف</strong> (قيمة قياس). لأن استنباط الهدف من جارين يجعل النموذج يتعلّم خطًا
+<em>رسمناه نحن</em>، ثم يُقاس على الخط نفسه — فيبدو ناجحًا بلا سبب حقيقي.</p>
+
+<h3>٤. بديل مطروح للمناقشة</h3>
+<p>هل نستبعد سنة 2020 بالكامل كسنة شاذة، أم نُبقيها بوزن منخفض؟ اخترنا الثاني: الحذف الكامل يخسر
+نحو 50 أسبوعًا تحمل إشارة حقيقية في بداية السنة ونهايتها، بينما الأوزان البينومية تجعل أسابيع
+العينة الواحدة شبه معدومة الأثر تلقائيًا — فنحصل على الفائدة دون خسارة الإشارة.</p>
+
+<div class="say"><span class="lbl">ما يُقال في الاجتماع:</span>
+<span class="latin">W32</span> و<span class="latin">W34</span> و<span class="latin">W35</span>،
+انقطاع متقطّع لا متصل. أدرجناها <span class="latin">NaN</span>، ولم نستنبط الهدف، واستبعدنا الصفوف
+التي تقع نوافذ تأخيرها داخل الفجوة. وv1 كان يستنبطها وقد صُحِّح ذلك.</div>
+</section>
+
+<!-- ============================ النقطة 4 ============================ -->
+<section>
+<h2>النقطة الرابعة: الأعمدة التي صارت أصفارًا بعد التنظيف</h2>
+
+<div class="q">
+  <span class="lbl">سؤال المشرف</span>
+  <span class="txt">الأعمدة الجديدة اللي بعد <span class="latin">cleaned</span> وصارت
+  <span class="latin">zero</span>، هل بتاخذونها بعين الاعتبار؟</span>
+</div>
+
+<div class="answer">
+  <span class="lbl">الجواب المختصر</span>
+  نعم، وبتصنيف ثلاثي — لأن «الصفر» ليس نوعًا واحدًا: عمود فارغ تمامًا، وعمود شبه ثابت، وعمود متفرّق
+  لكن ذو إشارة حقيقية. ولكل فئة معالجة مختلفة. والأهم: كل تعويض بصفر يرافقه
+  <strong>عمود مؤشّر فقد</strong> ليعرف النموذج أن هذا الصفر مُستنتَج لا مُبلَّغ.
+</div>
+
+<h3>الفئة الأولى — فارغة 100% ⇒ محذوفة (7 أعمدة)</h3>
+<p><code>AH5</code> · <code>AH7N9</code> · <code>BVIC_2DEL</code> · <code>BVIC_3DEL</code> ·
+<code>BYAM</code> · <code>RSV_PROCESSED</code> · <code>ILI_ACTIVITY</code></p>
+<p>السبب التقني ليس «أنها أصفار» بل أن <strong>تباينها صفر</strong>
+(<span class="latin">zero variance</span>): لا شجرة قرار تستطيع التقسيم عليها، ولا انحدار يستطيع
+تقدير معاملها. وحذفها <em>قبل</em> تقسيم البيانات مقصود كي لا تظهر لاحقًا بأهمية كاذبة.</p>
+
+<h3>الفئة الثانية — شبه ثابتة ⇒ لا تُستخدم كخصيصة مستقلة</h3>
+<table>
+  <thead><tr><th style="width:22%">العمود</th><th class="num" style="width:24%">نسبة الأسابيع الصفرية</th>
+             <th class="num" style="width:20%">أسابيع غير صفرية</th><th>المعالجة</th></tr></thead>
+  <tbody>
+    <tr><td><code>AH1</code></td><td class="num"><strong>99.4%</strong></td><td class="num">3 فقط</td>
+        <td>يبقى داخل مجموع <code>INF_A</code> ولا يُستخدم وحده</td></tr>
+  </tbody>
+</table>
+<p>ثلاثة أسابيع غير صفرية من 495 تمثّل خطرًا: تتحول إلى <strong>معرّفات شبه فريدة</strong> تحفظها
+الشجرة بدل أن تتعلّم نمطًا — وهو <span class="latin">overfitting</span> بأوضح صوره.</p>
+
+<h3>الفئة الثالثة — متفرّقة لكن ذات إشارة ⇒ تُجمَّع في مستوى أعلى</h3>
+<table>
+  <thead><tr><th style="width:24%">العمود</th><th class="num" style="width:22%">نسبة الصفرية</th><th>المعالجة</th></tr></thead>
+  <tbody>
+    <tr><td><code>AH3</code></td><td class="num">65.1%</td><td>داخل <code>INF_A</code></td></tr>
+    <tr><td><code>BVIC_NODEL</code></td><td class="num">65.1%</td><td>داخل <code>INF_B</code></td></tr>
+    <tr><td><code>RSV</code></td><td class="num">61.4%</td><td>يُستخدم <strong>مع علم</strong> <code>rsv_surveillance_active</code></td></tr>
+    <tr><td><code>AH1N12009</code></td><td class="num">28.5%</td><td>داخل <code>INF_A</code></td></tr>
+    <tr><td><code>INF_A</code> / <code>INF_B</code></td><td class="num">17.0% / 14.3%</td>
+        <td>خصائص مُزاحة أسبوعًا (حصة A مقابل B)</td></tr>
+  </tbody>
+</table>
+
+<h3>الأهم تقنيًا: كيف يميّز النموذج صفرًا حقيقيًا من فراغ عُوّض بصفر؟</h3>
+<p>بـ<strong>أعمدة مؤشّر الفقد</strong>
+(<span class="latin">missing indicators / dummy variable adjustment</span>) — وهي الطريقة القياسية
+في الأدبيات، ومطبَّقة فعلًا:</p>
+<table>
+  <thead><tr><th style="width:34%">العلم</th><th>معناه</th></tr></thead>
+  <tbody>
+    <tr><td><code>inf_all_zero_inferred</code></td><td>هذا الصفر مُستنتَج من <code>INF_NEGATIVE</code> لا مُبلَّغ مباشرة</td></tr>
+    <tr><td><code>rsv_surveillance_active</code></td><td>أصفار ما قبل 2022 أصفار <strong>تبليغ</strong> لا أصفار وبائية</td></tr>
+    <tr><td><code>ab_zero_lag1</code></td><td>لا <span class="latin">A</span> ولا <span class="latin">B</span> في الأسبوع السابق (الحصة 0/0 غير معرّفة)</td></tr>
+    <tr><td><code>spec_processed_was_blank</code></td><td>عدد العينات كان فارغًا وعُوّض بحدّ أعلى مُحكَم</td></tr>
+    <tr><td><code>low_denominator</code></td><td>المقام أصغر من 30 عينة ⇒ النسبة غير مستقرة إحصائيًا</td></tr>
+    <tr><td><code>weather_missing</code></td><td>لا قراءة جوية حقيقية لهذا الأسبوع</td></tr>
+  </tbody>
+</table>
+
+<h3>حالة RSV — الأخطر وتستحق تفصيلًا</h3>
+<table>
+  <thead><tr><th class="num">السنة</th><th class="num">2017–2021</th><th class="num">2022</th>
+             <th class="num">2023</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">مجموع RSV</td><td class="num">0 – 1</td><td class="num">188</td>
+        <td class="num">479</td><td class="num">776</td><td class="num">746</td><td class="num">921</td></tr>
+  </tbody>
+</table>
+<p>هذه ليست قصة فيروس ظهر فجأة، بل <strong>توسّع نظام الرصد</strong>. ولو تُركت أصفار 2017–2021 بلا
+علم لتعلّم النموذج علاقة زمنية كاذبة مؤدّاها «RSV يتزايد مع الزمن». وفعليًا ارتباط
+<code>rsv_pos_lag1</code> بالهدف يساوي <span class="latin">−0.036</span>، أي لا إشارة — وهذه نتيجة
+<em>مفسَّرة ومتوقَّعة</em>، لا مفاجأة.</p>
+
+<div class="say"><span class="lbl">ما يُقال في الاجتماع:</span>
+صنّفنا الأعمدة الصفرية ثلاث فئات: فارغة 100% حُذفت لأن تباينها صفر؛ شبه ثابتة
+(<span class="latin">AH1</span> صفر في 99.4%) لا تُستخدم وحدها تجنّبًا للـ
+<span class="latin">overfitting</span>؛ ومتفرّقة لكن حقيقية تُجمَّع في
+<span class="latin">INF_A/INF_B</span>. وكل تعويض بصفر يرافقه عمود مؤشّر فقد — خصوصًا
+<span class="latin">RSV</span>، فأصفاره قبل 2022 أصفار تبليغ لا أصفار وبائية.</div>
+</section>
+
+<!-- ============================ الخاتمة ============================ -->
+<section>
+<h2>جدول مرجعي: كل نقطة حمراء ودليلها</h2>
+<table>
+  <thead><tr><th style="width:24%">النقطة</th><th style="width:38%">الجواب في سطر</th><th>الدليل الرقمي</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">الأسابيع المفقودة</td>
+        <td>فرز بين صفّ غائب وخلية فارغة؛ <code>NaN</code> بلا استنباط للهدف</td>
+        <td>498 → 427 أسبوعًا صالحًا بمحاسبة معلنة</td></tr>
+    <tr><td class="strong">لماذا صفر في <code>INF_ALL</code></td>
+        <td>مُثبَت عبر <code>INF_NEGATIVE</code>، لا مفترَض</td>
+        <td>الهوية تتحقق في 94.2%؛ 45 من 47 مُثبتة؛ 2 بقيت <code>NaN</code></td></tr>
+    <tr><td class="strong">هل يعني «لا إنفلونزا»</td>
+        <td>الملاحظة صحيحة، والحل تغيير الهدف إلى النسبة + وزن بعدد العينات</td>
+        <td>27 أسبوعًا صفريًا في 2020، معظمها بعينة إلى ثلاث</td></tr>
+    <tr><td class="strong">ثلاثة أسابيع 2020</td>
+        <td><span class="latin">W32/W34/W35</span>، انقطاع متقطّع، <code>NaN</code> ومستبعَدة</td>
+        <td>محيطها عينة واحدة أسبوعيًا فقط</td></tr>
+    <tr><td class="strong">أعمدة الأصفار</td>
+        <td>ثلاث فئات + أعمدة مؤشّر فقد</td>
+        <td>7 محذوفة؛ <code>AH1</code> صفر في 99.4%؛ <code>RSV</code> من 0 إلى 921</td></tr>
+  </tbody>
+</table>
+
+<h3>ملفات الدليل في المستودع</h3>
+<table>
+  <thead><tr><th style="width:42%">الملف</th><th>المحتوى</th></tr></thead>
+  <tbody>
+    <tr><td><code>Docs/SUPERVISOR_ANSWERS_v2.md</code></td><td>الردود التقنية الكاملة على كل ملاحظات المشرف</td></tr>
+    <tr><td><code>Data Set/v2/v2_audit.json</code></td><td>محاسبة الصفوف ونتيجة تدقيق التسريب، تُولَّد آليًا</td></tr>
+    <tr><td><code>Reports/RespiPredict_v2_Report.xlsx</code></td><td>ورقة <span class="latin">Answers_Summary</span> و<span class="latin">Missing_Value_Log</span> لكل عمود</td></tr>
+    <tr><td><code>build_dataset_v2.py</code></td><td>سياسة القيم المفقودة + تدقيق التسريب الآلي</td></tr>
+  </tbody>
+</table>
+
+<p class="note">كل الأرقام في هذا التقرير مُستخرَجة بتشغيل فعلي على بيانات المشروع
+(تصدير منظمة الصحة العالمية لمنطقة السعودية، 498 أسبوعًا)، وقابلة لإعادة الإنتاج بتشغيل سكربتَي
+<code>build_dataset_v2.py</code> و<code>train_models_v2.py</code> من جذر المستودع.
+التقرير يشرح النقاط الأربع المعلَّمة بالأحمر فقط؛ بقية ملاحظات المشرف (تغيير الهدف، تسريب البيانات،
+عمود <span class="latin">SPEC_RECEIVED_NB</span>، مدن الطقس) مُجابة في
+<code>Docs/SUPERVISOR_ANSWERS_v2.md</code>.</p>
+</section>
+
+</body>
+</html>
