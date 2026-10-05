@@ -40,7 +40,8 @@
   .cover .sub { font-size: 13pt; color: var(--red); font-weight: 700; margin-bottom: 12mm; }
   .cover .project { font-size: 11.5pt; color: var(--ink); line-height: 2; }
   .cover .rule { width: 55mm; height: 3px; background: var(--navy); margin: 8mm auto; }
-  .cover .meta { margin-top: 18mm; font-size: 10pt; color: var(--muted); }
+  .cover .team { margin-top: 10mm; font-size: 10.5pt; color: var(--ink); line-height: 2; }
+  .cover .meta { margin-top: 10mm; font-size: 10pt; color: var(--muted); }
   .cover .badge { display: inline-block; border: 1.5px solid var(--navy); color: var(--navy);
                   border-radius: 4px; padding: 3mm 7mm; font-size: 10.5pt; margin-top: 6mm; }
 
@@ -104,7 +105,11 @@
       AI-Powered Predictive Model for Early Detection and Personalized Management
       of Seasonal Respiratory Illnesses in Saudi Arabia</div>
   </div>
-  <div class="badge">أربع نقاط حمراء · الإجابة بالدليل الرقمي لا بالوصف</div>
+  <div class="badge">أربع نقاط حمراء + بقية الملاحظات · الإجابة بالدليل الرقمي لا بالوصف</div>
+  <div class="team">
+    <strong>إعداد الطالبات:</strong>
+    شهد الحربي &nbsp;·&nbsp; خلود الشعيبي &nbsp;·&nbsp; رهف الحربي &nbsp;·&nbsp; بشرى القبلان
+  </div>
   <div class="meta">
     المشرف: د. صالح البهلي &nbsp;·&nbsp; أكتوبر 2026<br>
     كل رقم في هذا التقرير مُستخرَج بتشغيل فعلي على البيانات، وقابل لإعادة الإنتاج عبر:
@@ -451,9 +456,218 @@
 <p class="note">كل الأرقام في هذا التقرير مُستخرَجة بتشغيل فعلي على بيانات المشروع
 (تصدير منظمة الصحة العالمية لمنطقة السعودية، 498 أسبوعًا)، وقابلة لإعادة الإنتاج بتشغيل سكربتَي
 <code>build_dataset_v2.py</code> و<code>train_models_v2.py</code> من جذر المستودع.
-التقرير يشرح النقاط الأربع المعلَّمة بالأحمر فقط؛ بقية ملاحظات المشرف (تغيير الهدف، تسريب البيانات،
-عمود <span class="latin">SPEC_RECEIVED_NB</span>، مدن الطقس) مُجابة في
-<code>Docs/SUPERVISOR_ANSWERS_v2.md</code>.</p>
+النقاط الأربع المعلَّمة بالأحمر في الأقسام الأولى، وبقية ملاحظات المشرف في الملحق الذي يليها.</p>
+</section>
+
+
+<!-- ======================= الملحق: بقية الملاحظات ======================= -->
+<section>
+<h2>الملحق — بقية ملاحظات المشرف (غير المعلَّمة بالأحمر)</h2>
+
+<h3>أ. تقليص الأعمدة ودمجها: لماذا تنازلنا عن أعمدة واحتفظنا بأخرى</h3>
+<p>القاعدة المتبعة ثلاث قواعد لا قاعدة واحدة، وكل عمود عُولج حسب فئته:</p>
+<table>
+  <thead><tr><th style="width:30%">القاعدة</th><th>التطبيق</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">تباين صفري ⇒ حذف</td>
+        <td>7 أعمدة فارغة 100% لا يمكن لأي نموذج أن يستفيد منها</td></tr>
+    <tr><td class="strong">تجميع هرمي ⇒ دمج</td>
+        <td>الأنماط الفرعية (<code>AH1</code>, <code>AH3</code>, <code>AH1N12009</code>,
+            <code>ANOTSUBTYPED</code>) مجموعها هو <code>INF_A</code>؛ والـ B كذلك. استخدام الأب
+            والأبناء معًا يُدخل <strong>تعدّدًا خطيًا تامًا</strong>
+            (<span class="latin">perfect collinearity</span>) ويشتّت الأهمية بين أعمدة مترابطة
+            حسابيًا</td></tr>
+    <tr><td class="strong">ندرة شديدة ⇒ لا يُستخدم منفردًا</td>
+        <td><code>AH1</code> بثلاثة أسابيع غير صفرية من 495 يتحوّل إلى معرّف شبه فريد
+            (<span class="latin">overfitting</span>)</td></tr>
+  </tbody>
+</table>
+
+<h3>ب. تسريب البيانات: الحجم مقيسًا تجريبيًا</h3>
+<p>ملاحظة المشرف صحيحة، والمشكلة كانت <strong>أوسع</strong>: في v1 تسريبان لا واحد.</p>
+<table>
+  <thead><tr><th style="width:26%">التسريب</th><th>الشرح التقني</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">1. <code>positivity_rate(t)</code></td>
+        <td>يساوي <code>INF_ALL(t) / SPEC_PROCESSED_NB(t)</code> — أي <strong>الهدف نفسه مقسومًا
+            على عدد العينات</strong>. النموذج يعيد تركيب الهدف لا يتوقعه</td></tr>
+    <tr><td class="strong">2. <code>cases_roll4</code></td>
+        <td>كُتب <code>INF_ALL.rolling(4).mean()</code> — نافذة <strong>تنتهي عند الأسبوع t</strong>،
+            فمتوسط الأسابيع t-3…t يحتوي الهدف مباشرة. هذا أشدّ من الأول ولم يُلاحَظ</td></tr>
+  </tbody>
+</table>
+<p>القياس التجريبي (<span class="latin">Random Forest</span>، هدف <code>INF_ALL</code>،
+نفس 100 أسبوع اختبار):</p>
+<table>
+  <thead><tr><th>التجربة</th><th class="num" style="width:14%">MAE</th>
+             <th class="num" style="width:14%">RMSE</th><th class="num" style="width:14%">R²</th></tr></thead>
+  <tbody>
+    <tr><td>A0 — v1 كما نُشرت (التسريبان)</td><td class="num"><strong>17.42</strong></td>
+        <td class="num">30.54</td><td class="num"><strong>0.9089</strong></td></tr>
+    <tr><td>A1 — تسريب المتوسط المتحرك فقط</td><td class="num">18.48</td>
+        <td class="num">34.13</td><td class="num">0.8862</td></tr>
+    <tr><td>A2 — تسريب <code>positivity</code> نفس الأسبوع فقط</td><td class="num">18.11</td>
+        <td class="num">30.41</td><td class="num">0.9097</td></tr>
+    <tr><td class="strong">B — بلا أي تسريب (كل المدخلات مُزاحة ≥ أسبوع)</td>
+        <td class="num"><strong>20.55</strong></td><td class="num">34.62</td>
+        <td class="num"><strong>0.8830</strong></td></tr>
+  </tbody>
+</table>
+<p>إغلاق التسريبين يكلّف <strong>3.13 حالة/أسبوع</strong> في <span class="latin">MAE</span>
+و<strong>0.026</strong> في <span class="latin">R²</span> — وهذه الفجوة لم تكن قدرة تنبؤية.</p>
+<p><strong>كيف أُغلق هيكليًا:</strong> أُعيد تعريف المهمة (توقّع الأسبوع t من معلومات حتى t-1 فقط)،
+وكل خصيصة رصدية مُزاحة <code>shift(≥1)</code>، والمتوسطات تُحسب <code>shift(1).rolling(n)</code>،
+مع <strong>تدقيق آلي</strong> يعيد اشتقاق كل خصيصة من السلسلة الخام ويفشل إن تساوت أي خصيصة
+مع قيمة نفس الأسبوع. النتيجة الحالية: 14 خصيصة مفحوصة، صفر مشاكل.</p>
+
+<h3>ج. تغيير الهدف إلى <span class="latin">positivity_rate</span> — نُفِّذ</h3>
+<p>تدريب على 341 أسبوعًا (<span class="latin">2018-01-01 → 2024-11-18</span>) واختبار على 86 أسبوعًا
+(<span class="latin">2024-11-25 → 2026-07-13</span>)، مع أوزان بينومية:</p>
+<table>
+  <thead><tr><th>النموذج</th><th class="num" style="width:20%">MAE (نقطة مئوية)</th>
+             <th class="num" style="width:14%">R²</th>
+             <th class="num" style="width:22%">Skill مقابل Persistence</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">Ridge Regression</td><td class="num"><strong>1.98</strong></td>
+        <td class="num"><strong>0.911</strong></td><td class="num"><strong>+9.8%</strong></td></tr>
+    <tr><td>Random Forest</td><td class="num">2.08</td><td class="num">0.897</td><td class="num">+5.3%</td></tr>
+    <tr><td><em>Persistence (قيمة الأسبوع الماضي)</em></td><td class="num"><em>2.20</em></td>
+        <td class="num"><em>0.873</em></td><td class="num"><em>— مرجع</em></td></tr>
+    <tr><td>ARIMA(2,0,2) walk-forward</td><td class="num">2.48</td><td class="num">0.845</td><td class="num">−13.0%</td></tr>
+    <tr><td>LSTM (نافذة 8 أسابيع)</td><td class="num">5.10</td><td class="num">0.087</td><td class="num">−132%</td></tr>
+    <tr><td><em>Climatology (متوسط الأسبوع تاريخيًا)</em></td><td class="num"><em>5.16</em></td>
+        <td class="num"><em>0.443</em></td><td class="num"><em>−135%</em></td></tr>
+    <tr><td><em>Seasonal naive (نفس الأسبوع العام الماضي)</em></td><td class="num"><em>6.41</em></td>
+        <td class="num"><em>−0.178</em></td><td class="num"><em>−191%</em></td></tr>
+  </tbody>
+</table>
+<p><strong>قراءة أمينة:</strong> الارتباط الذاتي للنسبة عند تأخير أسبوع يساوي <strong>0.880</strong>،
+أي أن «قيمة الأسبوع الماضي» وحدها تحقق <span class="latin">R² = 0.873</span>. لذلك فالمعيار الصحيح
+ليس ارتفاع <span class="latin">R²</span> بل <strong>التفوّق على Persistence</strong> — وبهذا المعيار
+<span class="latin">ARIMA</span> و<span class="latin">LSTM</span> أسوأ من لا شيء، ونذكر ذلك كما هو.</p>
+
+<h3>د. أين تظهر قيمة النموذج فعلًا: أفق التنبؤ</h3>
+<table>
+  <thead><tr><th style="width:22%">الأفق</th><th class="num">Persistence R²</th>
+             <th class="num">Random Forest R²</th><th class="num">Ridge R²</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">أسبوع واحد</td><td class="num">0.873</td><td class="num">0.896</td>
+        <td class="num"><strong>0.911</strong></td></tr>
+    <tr><td class="strong">أسبوعان</td><td class="num">0.676</td><td class="num">0.764</td>
+        <td class="num"><strong>0.804</strong></td></tr>
+    <tr><td class="strong">أربعة أسابيع</td><td class="num"><strong>0.063</strong></td>
+        <td class="num"><strong>0.477</strong></td><td class="num">0.431</td></tr>
+  </tbody>
+</table>
+<p>هذه هي الحجة العلمية للمشروع: عند أسبوع واحد يكاد النموذج يساوي Persistence، لكن عند أربعة أسابيع
+<strong>ينهار Persistence بينما يصمد النموذج</strong> — وهو بالضبط معنى
+<span class="latin">Early Detection</span>.</p>
+
+<h3>هـ. عمود <span class="latin">SPEC_RECEIVED_NB</span> — وتصحيح رقم خاطئ في v1</h3>
+<p><strong>تصحيح أولًا:</strong> توثيق v1 ادّعى أن «<span class="latin">received == processed</span>
+في 458 من 496 صفًا». هذا <strong>خطأ</strong>، والعلاقة الصحيحة:</p>
+<table>
+  <thead><tr><th style="width:46%">القياس</th><th class="num">القيمة</th></tr></thead>
+  <tbody>
+    <tr><td><code>processed == received</code></td><td class="num"><strong>38</strong> صفًا فقط (7.7%)</td></tr>
+    <tr><td><code>processed &lt; received</code></td><td class="num"><strong>458</strong> صفًا (92.3%)</td></tr>
+    <tr><td><code>processed &gt; received</code></td><td class="num">0 — مستحيل منطقيًا والبيانات تحترمه</td></tr>
+    <tr><td>الفارق (received − processed)</td><td class="num">متوسط 26.9 · وسيط 14 · أقصى 215</td></tr>
+    <tr><td>الارتباط بينهما</td><td class="num">0.997</td></tr>
+    <tr><td class="strong">ارتباط متراكم الأسبوع بمعالجة الأسبوع التالي</td>
+        <td class="num"><strong>0.52</strong></td></tr>
+  </tbody>
+</table>
+<p>الفارق إذن <strong>تراكم مخبري</strong> (<span class="latin">backlog</span>): عينات وصلت ولم
+تُعالَج بعد، وتتحوّل إلى معالجة الأسبوع التالي. استخدامه مزدوج:</p>
+<ul>
+  <li><strong>تعويض محكم لا تخمين:</strong> <code>SPEC_PROCESSED_NB</code> ناقص في صفّين فقط
+      (<span class="latin">2020 W30, W31</span>) وفيهما <code>SPEC_RECEIVED_NB = 1</code>؛ وبما أن
+      <code>0 ≤ processed ≤ received</code> فالقيمة محصورة في <span class="latin">[0, 1]</span>.
+      وهذان الأسبوعان مستبعدان أصلًا لأن هدفهما مجهول.</li>
+  <li><strong>لم يُحذف:</strong> رجع كخصائص <code>spec_received_lag1</code> و
+      <code>spec_backlog_lag1</code> و<code>spec_processed_ratio_lag1</code> — فهو يقيس
+      <em>جهد الرصد</em>، وهذا جوهري لأن مقام الهدف هو عدد العينات.</li>
+</ul>
+
+<h3>و. مدن الطقس: الملاحظة صحيحة وتم التصحيح</h3>
+<p><strong>نعم:</strong> المدن الثماني اختيرت بمعيار واحد هو التوزّع الجغرافي (تقريبًا كتوزّع محطات
+<span class="latin">NOAA</span>)، و<strong>مكة والمدينة لم تكونا ضمنها</strong>. وهذا نقص حقيقي:
+الحج والعمرة يجمعان ملايين الزوار في هاتين المدينتين، وهو أقوى محرّك لانتقال أمراض الجهاز التنفسي
+في السعودية.</p>
+<table>
+  <thead><tr><th style="width:22%">المدينة</th><th class="num" style="width:22%">الإحداثيات</th><th>سبب الاختيار</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">مكة المكرمة</td><td class="num">21.39 N, 39.86 E</td><td>تجمّعات الحج والعمرة — <strong>مضافة في v2</strong></td></tr>
+    <tr><td class="strong">المدينة المنورة</td><td class="num">24.47 N, 39.61 E</td><td>تجمّعات الحج والعمرة — <strong>مضافة في v2</strong></td></tr>
+    <tr><td>الرياض</td><td class="num">24.71 N, 46.68 E</td><td>الهضبة الوسطى، أكبر تجمع سكاني</td></tr>
+    <tr><td>جدة</td><td class="num">21.49 N, 39.19 E</td><td>ساحل البحر الأحمر، رطبة، أهم منفذ دولي</td></tr>
+    <tr><td>الدمام</td><td class="num">26.42 N, 50.09 E</td><td>ساحل الخليج، الحزام الصناعي الشرقي</td></tr>
+    <tr><td>أبها</td><td class="num">18.22 N, 42.51 E</td><td>مرتفعات الجنوب الغربي، الأبرد والأغزر مطرًا</td></tr>
+    <tr><td>تبوك</td><td class="num">28.40 N, 36.57 E</td><td>الشمال الغربي، أبرد الشتاءات</td></tr>
+    <tr><td>حائل</td><td class="num">27.51 N, 41.72 E</td><td>الداخل الصحراوي الشمالي</td></tr>
+    <tr><td>نجران</td><td class="num">17.49 N, 44.13 E</td><td>الحدود الجنوبية، مرتفع قاحل</td></tr>
+    <tr><td>جازان</td><td class="num">16.89 N, 42.56 E</td><td>الساحل الجنوبي الغربي، الأحرّ والأكثر رطوبة</td></tr>
+  </tbody>
+</table>
+<p><strong>قيدان يجب ذكرهما في المناقشة:</strong></p>
+<ol>
+  <li><strong>لم تُسحَب البيانات بعد:</strong> بيئة التشغيل تحجب
+      <span class="latin">archive-api.open-meteo.com</span>، فالملف الحالي ما زال بنسخة الثماني مدن.
+      السكربت المحدَّث جاهز ويحتاج تشغيلة واحدة من شبكة غير محجوبة.</li>
+  <li><strong>منهجية مخلوطة:</strong> 3573 أسبوعًا من <span class="latin">NOAA</span>
+      (≈70 محطة، 1946–2019) و373 أسبوعًا من <span class="latin">Open-Meteo</span> (مدن، 2019–2026).
+      المتوسطات متقاربة (حرارة 25.81 مقابل 25.61 °م، رطوبة 43.44% مقابل 43.22%) لكن المنهجية ليست
+      واحدة، ويجب توثيق ذلك كقيد.</li>
+</ol>
+<p><strong>وما حجم أثر الطقس فعليًا؟</strong> محدود بصراحة:
+<code>corr(temp_lag1) = −0.222</code> و<code>corr(humidity_lag1) = +0.193</code>، ومجموع أهمية
+الطقس في <span class="latin">Random Forest</span> نحو <strong>1.1%</strong> مقابل <strong>86%</strong>
+لـ <code>pos_lag1</code>. الإشارة موجودة وبالاتجاه المتوقَّع (برودة أكثر ⇒ نسبة أعلى) لكنها ليست
+محرّك النموذج.</p>
+<div class="say"><span class="lbl">سؤال مفتوح للمشرف:</span>
+المتوسط الحالي <strong>غير مرجَّح بالسكان</strong>. الترجيح السكاني سيجعل السلسلة تتبع الرياض وجدة
+تقريبًا وحدهما، والترجيح المتساوي يعطي جازان وزن الرياض. أيّهما أصحّ لهدف وبائي وطني؟</div>
+</section>
+
+<!-- ======================= لوحة الحالة ======================= -->
+<section>
+<h2>لوحة حالة: كل ملاحظة وما تم فيها</h2>
+<table>
+  <thead><tr><th style="width:30%">الملاحظة</th><th class="num" style="width:14%">الحالة</th><th>ما تم</th></tr></thead>
+  <tbody>
+    <tr><td class="strong">دمج الأعمدة والتنازل عن غيرها</td><td class="num">مُجاب</td>
+        <td>ثلاث قواعد: تباين صفري ⇒ حذف، تجميع هرمي ⇒ دمج، ندرة شديدة ⇒ لا يُستخدم منفردًا</td></tr>
+    <tr><td class="strong">تسريب البيانات</td><td class="num">مُعالَج ومقيس</td>
+        <td>تسريبان أُغلقا بإعادة تعريف المهمة + تدقيق آلي؛ الأثر 3.13 حالة/أسبوع و0.026 R²</td></tr>
+    <tr><td class="strong">تغيير الهدف إلى positivity</td><td class="num">نُفِّذ</td>
+        <td>Ridge الأفضل: 1.98 نقطة مئوية، R² 0.911، تفوّق 9.8% على Persistence</td></tr>
+    <tr><td class="strong">إرجاع INF_A / INF_B / RSV</td><td class="num">نُفِّذ</td>
+        <td>كإشارات مُزاحة؛ <code>infA_pos_lag1</code> صار ثاني أهم خصيصة</td></tr>
+    <tr><td class="strong">مدن الطقس الثماني</td><td class="num">صُحِّح جزئيًا</td>
+        <td>صارت 10 مدن بإضافة مكة والمدينة؛ يتبقى سحب البيانات من شبكة غير محجوبة</td></tr>
+    <tr><td class="strong">عمود SPEC_RECEIVED_NB</td><td class="num">مُجاب ومُصحَّح</td>
+        <td>رجع كخصائص تراكم مخبري؛ وصُحِّح رقم خاطئ في توثيق v1</td></tr>
+    <tr><td class="strong">🔴 الأسابيع المفقودة</td><td class="num">مُجاب</td>
+        <td>تصنيف المفقود + تقويم متصل + محاسبة 498 → 427</td></tr>
+    <tr><td class="strong">🔴 تحويل missing إلى صفر</td><td class="num">مُجاب</td>
+        <td>مُثبَت عبر <code>INF_NEGATIVE</code>: 45 من 47، واثنان بقيا <code>NaN</code></td></tr>
+    <tr><td class="strong">🔴 أسابيع 2020 الثلاثة</td><td class="num">مُعالَج</td>
+        <td><span class="latin">W32/W34/W35</span> كـ <code>NaN</code> بلا استنباط للهدف</td></tr>
+    <tr><td class="strong">🔴 أعمدة الأصفار</td><td class="num">مُجاب</td>
+        <td>ثلاث فئات + ستة أعمدة مؤشّر فقد</td></tr>
+  </tbody>
+</table>
+
+<h3>ما نقترح مناقشته يوم الأحد</h3>
+<ol>
+  <li><strong>ترجيح مدن الطقس:</strong> متساوٍ أم سكاني؟ (سؤال مفتوح في الملحق «و»)</li>
+  <li><strong>سنة 2020:</strong> استبعادها كسنة شاذة أم إبقاؤها بوزن منخفض كما هي الآن؟</li>
+  <li><strong>أفق التنبؤ المستهدف:</strong> هل يكفي أسبوع واحد، أم نبني النظام على أفق 2–4 أسابيع
+      حيث تظهر قيمة النموذج الحقيقية؟</li>
+  <li><strong>مصير LSTM:</strong> يبقى للمقارنة العلمية رغم ضعفه، أم يُستبدل بنموذج أنسب لحجم
+      البيانات؟</li>
+</ol>
 </section>
 
 </body>
