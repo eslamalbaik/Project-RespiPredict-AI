@@ -1,0 +1,94 @@
+{
+  "dropped_all_nan_columns": [
+    "AH5",
+    "AH7N9",
+    "BVIC_2DEL",
+    "BVIC_3DEL",
+    "BYAM",
+    "RSV_PROCESSED",
+    "ILI_ACTIVITY"
+  ],
+  "identity_positives_plus_negatives_equals_processed": {
+    "rows_testable": 451,
+    "rows_holding": 425,
+    "share": 0.9424
+  },
+  "inf_all_blanks": {
+    "total": 47,
+    "proven_zero_via_inf_negative": 45,
+    "unknown_left_as_nan": 2,
+    "unknown_weeks": [
+      "2020-07-20",
+      "2020-07-27"
+    ]
+  },
+  "absent_week_rows_inserted_as_nan": [
+    "2020-08-03",
+    "2020-08-17",
+    "2020-08-24"
+  ],
+  "target": {
+    "name": "positivity_rate",
+    "definition": "INF_ALL / SPEC_PROCESSED_NB (same week)",
+    "weeks_total": 498,
+    "weeks_with_known_target": 493,
+    "weeks_with_unknown_target": 5,
+    "min": 0.0,
+    "max": 0.4141,
+    "mean": 0.1019
+  },
+  "rows": {
+    "weeks_in_calendar": 498,
+    "target_known": 493,
+    "features_complete": 428,
+    "usable_for_modeling": 427,
+    "dropped_unknown_target": 5,
+    "dropped_incomplete_features_warmup": 66,
+    "low_denominator_weeks_lt_30": 32
+  },
+  "leakage_audit": {
+    "features_checked": 14,
+    "problems": "none"
+  },
+  "split": {
+    "train_weeks": 341,
+    "test_weeks": 86,
+    "train_range": [
+      "2018-01-01",
+      "2024-11-18"
+    ],
+    "test_range": [
+      "2024-11-25",
+      "2026-07-13"
+    ],
+    "test_low_denominator_weeks": 0
+  },
+  "features": {
+    "pos_lag1": "shift 1 week(s)",
+    "pos_lag2": "shift 2 week(s)",
+    "pos_lag3": "shift 3 week(s)",
+    "pos_lag4": "shift 4 week(s)",
+    "pos_lag8": "shift 8 week(s)",
+    "pos_lag52": "shift 52 week(s)",
+    "pos_roll4": "shift 1 week(s)",
+    "pos_roll8": "shift 1 week(s)",
+    "pos_std4": "shift 1 week(s)",
+    "pos_delta1": "shift 1 week(s)",
+    "infA_share_lag1": "shift 1 week(s)",
+    "infB_share_lag1": "shift 1 week(s)",
+    "ab_zero_lag1": "shift 1 week(s)",
+    "infA_pos_lag1": "shift 1 week(s)",
+    "infB_pos_lag1": "shift 1 week(s)",
+    "rsv_pos_lag1": "shift 1 week(s)",
+    "rsv_surveillance_active": "calendar, no shift",
+    "spec_processed_lag1": "shift 1 week(s)",
+    "spec_received_lag1": "shift 1 week(s)",
+    "spec_backlog_lag1": "shift 1 week(s)",
+    "spec_processed_ratio_lag1": "shift 1 week(s)",
+    "spec_log_lag1": "shift 1 week(s)",
+    "temp_lag1": "shift 1 week(s)",
+    "humidity_lag1": "shift 1 week(s)",
+    "week_sin": "calendar, no shift",
+    "week_cos": "calendar, no shift"
+  }
+}

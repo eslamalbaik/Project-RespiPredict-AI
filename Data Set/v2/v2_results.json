@@ -1,0 +1,209 @@
+{
+  "leakage_experiment": {
+    "A0_v1_as_published_both_leaks": {
+      "MAE": 17.420954455912955,
+      "RMSE": 30.544724705105942,
+      "R2": 0.9089011590380663,
+      "n_test": 100,
+      "target": "INF_ALL (weekly counts)"
+    },
+    "A1_only_rolling_mean_leak": {
+      "MAE": 18.483289854950822,
+      "RMSE": 34.13226060253467,
+      "R2": 0.8862449916334885,
+      "n_test": 100,
+      "target": "INF_ALL (weekly counts)"
+    },
+    "A2_only_same_week_positivity_leak": {
+      "MAE": 18.109753176979282,
+      "RMSE": 30.408296230972088,
+      "R2": 0.9097131303358896,
+      "n_test": 100,
+      "target": "INF_ALL (weekly counts)"
+    },
+    "B_no_leak_all_features_lagged": {
+      "MAE": 20.55237871952697,
+      "RMSE": 34.62085999601343,
+      "R2": 0.8829649016387913,
+      "n_test": 100,
+      "target": "INF_ALL (weekly counts)"
+    },
+    "interpretation": "Closing both same-week leaks costs 0.0259 R2 and adds 3.13 cases/week of MAE on identical test weeks. That gap was never forecasting skill: the 4-week rolling mean contained INF_ALL(t) outright, and positivity_rate(t) is the target divided by that week's specimen count."
+  },
+  "v2_experiment": {
+    "target": "positivity_rate(t) = INF_ALL(t) / SPEC_PROCESSED_NB(t)",
+    "features": [
+      "pos_lag1",
+      "pos_lag2",
+      "pos_lag3",
+      "pos_lag4",
+      "pos_lag8",
+      "pos_lag52",
+      "pos_roll4",
+      "pos_roll8",
+      "pos_std4",
+      "pos_delta1",
+      "infA_share_lag1",
+      "infB_share_lag1",
+      "ab_zero_lag1",
+      "infA_pos_lag1",
+      "infB_pos_lag1",
+      "rsv_pos_lag1",
+      "rsv_surveillance_active",
+      "spec_processed_lag1",
+      "spec_received_lag1",
+      "spec_backlog_lag1",
+      "spec_processed_ratio_lag1",
+      "spec_log_lag1",
+      "temp_lag1",
+      "humidity_lag1",
+      "week_sin",
+      "week_cos"
+    ],
+    "train_weeks": 341,
+    "test_weeks": 86,
+    "train_range": [
+      "2018-01-01",
+      "2024-11-18"
+    ],
+    "test_range": [
+      "2024-11-25",
+      "2026-07-13"
+    ],
+    "metrics": {
+      "Persistence (last week)": {
+        "MAE": 0.021994,
+        "RMSE": 0.03255,
+        "R2": 0.873073,
+        "skill_vs_persistence": 0.0,
+        "n_test": 86.0,
+        "MAE_percentage_points": 2.19942
+      },
+      "Seasonal naive (same week last year)": {
+        "MAE": 0.064085,
+        "RMSE": 0.099174,
+        "R2": -0.178281,
+        "skill_vs_persistence": -1.913705,
+        "n_test": 86.0,
+        "MAE_percentage_points": 6.408459
+      },
+      "Week-of-year climatology (train only)": {
+        "MAE": 0.051622,
+        "RMSE": 0.068194,
+        "R2": 0.44289,
+        "skill_vs_persistence": -1.347094,
+        "n_test": 86.0,
+        "MAE_percentage_points": 5.162244
+      },
+      "Ridge regression": {
+        "MAE": 0.019831,
+        "RMSE": 0.027246,
+        "R2": 0.911069,
+        "skill_vs_persistence": 0.09835,
+        "n_test": 86.0,
+        "MAE_percentage_points": 1.983107
+      },
+      "Random Forest": {
+        "MAE": 0.020841,
+        "RMSE": 0.0294,
+        "R2": 0.89645,
+        "skill_vs_persistence": 0.052451,
+        "n_test": 86.0,
+        "MAE_percentage_points": 2.084058
+      },
+      "ARIMA(2,0,2) walk-forward": {
+        "MAE": 0.024847,
+        "RMSE": 0.035929,
+        "R2": 0.845357,
+        "skill_vs_persistence": -0.129693,
+        "n_test": 86.0,
+        "MAE_percentage_points": 2.48467
+      },
+      "LSTM (window 8w)": {
+        "MAE": 0.051033,
+        "RMSE": 0.08732,
+        "R2": 0.086558,
+        "skill_vs_persistence": -1.320287,
+        "n_test": 86.0,
+        "MAE_percentage_points": 5.103285
+      }
+    },
+    "rf_feature_importance_top10": {
+      "pos_lag1": 0.8606,
+      "infA_pos_lag1": 0.0417,
+      "week_sin": 0.0184,
+      "pos_lag2": 0.0075,
+      "pos_lag52": 0.0058,
+      "humidity_lag1": 0.0057,
+      "pos_std4": 0.0057,
+      "pos_roll4": 0.0052,
+      "temp_lag1": 0.0052,
+      "pos_lag3": 0.0046
+    }
+  },
+  "horizon_study": [
+    {
+      "horizon_weeks": 1,
+      "model": "Persistence",
+      "MAE_pp": 2.1994,
+      "R2": 0.8731,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 1,
+      "model": "Ridge",
+      "MAE_pp": 1.9831,
+      "R2": 0.9111,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 1,
+      "model": "Random Forest",
+      "MAE_pp": 2.0841,
+      "R2": 0.8965,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 2,
+      "model": "Persistence",
+      "MAE_pp": 3.2606,
+      "R2": 0.6764,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 2,
+      "model": "Ridge",
+      "MAE_pp": 3.1344,
+      "R2": 0.8037,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 2,
+      "model": "Random Forest",
+      "MAE_pp": 3.1798,
+      "R2": 0.7643,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 4,
+      "model": "Persistence",
+      "MAE_pp": 5.4928,
+      "R2": 0.0626,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 4,
+      "model": "Ridge",
+      "MAE_pp": 5.0756,
+      "R2": 0.4305,
+      "n_test": 86
+    },
+    {
+      "horizon_weeks": 4,
+      "model": "Random Forest",
+      "MAE_pp": 4.8798,
+      "R2": 0.4772,
+      "n_test": 86
+    }
+  ]
+}

@@ -10,14 +10,34 @@ accurate - the value never changes across ~373 weeks regardless of season.
 This script replaces those forward-filled weeks with real observations.
 
 Approach:
-- Query 8 major Saudi cities spread across the country (roughly matching the
-  geographic spread of stations in the original NOAA archive: Riyadh, Jeddah,
-  Dammam, Abha, Tabuk, Hail, Najran, Jazan) for hourly temperature_2m and
-  relative_humidity_2m, 2019-05-20 to 2026-07-19 (covers the gap with a
-  small buffer on both ends).
-- Aggregate hourly -> weekly mean per city, then average across the 8 cities
-  to approximate the same "national mean across stations" methodology used
-  in clean_weather_data.py for the real NOAA-derived weeks.
+- Query 10 Saudi cities for hourly temperature_2m and relative_humidity_2m,
+  2019-05-20 to 2026-07-19 (covers the gap with a small buffer on both ends).
+
+  City selection (supervisor review, Oct 2026): the first version used 8 cities
+  chosen only for geographic spread, which left out Makkah and Madinah - the two
+  cities that matter most for respiratory transmission in Saudi Arabia, because
+  Hajj and Umrah concentrate millions of visitors there. They are now included.
+  Each city, and why it is in the list:
+
+    Riyadh   24.71 N, 46.68 E  central plateau, largest population centre
+    Jeddah   21.49 N, 39.19 E  Red Sea coast, humid, main international gateway
+    Makkah   21.39 N, 39.86 E  mass gatherings (Hajj/Umrah) - added in v2
+    Madinah  24.47 N, 39.61 E  mass gatherings (Hajj/Umrah) - added in v2
+    Dammam   26.42 N, 50.09 E  Gulf coast, Eastern Province industrial belt
+    Abha     18.22 N, 42.51 E  south-western highlands, coldest/wettest climate
+    Tabuk    28.40 N, 36.57 E  north-west, continental, coldest winters
+    Hail     27.51 N, 41.72 E  northern interior desert
+    Najran   17.49 N, 44.13 E  southern border, arid highland
+    Jazan    16.89 N, 42.56 E  south-western coast, hottest and most humid
+
+  The set spans 16.9 N to 28.4 N and both coasts plus the interior, so a plain
+  mean across cities is a reasonable national proxy. It is NOT population
+  weighted: a population-weighted mean would track Riyadh/Jeddah almost
+  exclusively. Which weighting is right is an open question for the report -
+  see Docs/SUPERVISOR_ANSWERS_v2.md.
+- Aggregate hourly -> weekly mean per city, then average across cities to
+  approximate the same "national mean across stations" methodology used in
+  clean_weather_data.py for the real NOAA-derived weeks.
 - Overwrite Data Set/saudi_weather_weekly.csv rows for (ISO_YEAR, ISO_WEEK)
   keys that previously had no real NOAA coverage, keeping the original NOAA
   rows untouched. Re-running build_modeling_dataset.py afterward will pick
@@ -31,6 +51,8 @@ import requests
 CITIES = {
     "Riyadh": (24.7136, 46.6753),
     "Jeddah": (21.4858, 39.1925),
+    "Makkah": (21.3891, 39.8579),    # added v2: Hajj/Umrah mass gatherings
+    "Madinah": (24.4686, 39.6142),   # added v2: Hajj/Umrah mass gatherings
     "Dammam": (26.4207, 50.0888),
     "Abha": (18.2164, 42.5053),
     "Tabuk": (28.3998, 36.5715),
