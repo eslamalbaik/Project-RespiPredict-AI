@@ -1,4 +1,8 @@
-"""Train Random Forest baseline on the real WHO influenza series (doc 3.6.2).
+"""v1 - SUPERSEDED by experiments/positivity_rate/run_experiment.py. Leaky: the
+target INF_ALL(t) is predicted with positivity_rate(t) = INF_ALL(t)/SPEC_PROCESSED_NB(t)
+and with cases_roll4_raw, which also contains INF_ALL(t). The reported R2 is not valid.
+
+Train Random Forest baseline on the real WHO influenza series (doc 3.6.2).
 
 Same chronological train/test split as LSTM/ARIMA (398/100 weeks). Rebuilds
 lag/rolling features from the RAW INF_ALL counts (no leaky full-series

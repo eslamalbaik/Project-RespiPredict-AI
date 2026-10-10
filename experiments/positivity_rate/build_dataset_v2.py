@@ -31,21 +31,30 @@ Key decisions (each one is checked against the data, the numbers are printed):
 5. Weather comes from two sources with a level shift at 2019-W22 (NOAA stations
    -> Open-Meteo 8 cities). We add week-of-year anomalies computed per source
    so that the source switch does not look like a climate change to the model.
+   The climatology for each source uses only years before TEST_START
+   (config.CLIM_WINDOW), so anomalies carry no information from the test period.
+6. INF_ALL_raw keeps the export value untouched (NaN stays NaN) and
+   inf_all_zero_inferred marks the zeros derived from the identity, so the
+   original and the derived values can always be told apart.
 """
 import json
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from config import CLIM_WINDOW, MIN_SPECIMENS, TEST_START  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "Data Set" / "Data Set" / "saudi_influenza_who_2015_2026.csv"
 WEATHER = ROOT / "Data Set" / "saudi_weather_weekly.csv"
 OUT_DIR = ROOT / "Data Set" / "v2"
-MIN_SPECIMENS = 10
 START_YEAR = 2017
-# Weather climatology reference window per source (anomaly = value - source mean for that ISO week)
-CLIM_WINDOW = {"noaa": (2010, 2018), "open-meteo": (2020, 2025)}
+# Anomaly climatology must not see the test period (checked below)
+assert all(b < TEST_START.year for _, b in CLIM_WINDOW.values())
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 raw = pd.read_csv(RAW, encoding="utf-8-sig", parse_dates=["ISO_WEEKSTARTDATE"])
@@ -69,6 +78,7 @@ report["subtype_first_reported"] = {
 
 # --- Classify INF_ALL ---------------------------------------------------------
 df = raw.set_index("ISO_WEEKSTARTDATE")
+df["INF_ALL_raw"] = df["INF_ALL"]  # original export value, NaN kept, never modified
 status = pd.Series("reported", index=df.index)
 blank = df["INF_ALL"].isna()
 implied_zero = blank & df["SPEC_PROCESSED_NB"].notna() & (df["INF_NEGATIVE"] == df["SPEC_PROCESSED_NB"])
@@ -79,11 +89,13 @@ for c in ["INF_A", "INF_B"]:
     # A/B are only zero when INF_ALL is known; otherwise unknown
     df[c] = df[c].where(df[c].notna() | df["INF_ALL"].isna(), 0)
 df["inf_all_status"] = status
+df["inf_all_zero_inferred"] = implied_zero.astype(int)  # 1 = zero derived from PROCESSED - NEGATIVE
 
 # --- Continuous ISO-week calendar --------------------------------------------
 full = pd.date_range(df.index.min(), df.index.max(), freq="7D", name="ISO_WEEKSTARTDATE")
 df = df.reindex(full)
 df["inf_all_status"] = df["inf_all_status"].fillna("missing_week")
+df["inf_all_zero_inferred"] = df["inf_all_zero_inferred"].fillna(0).astype(int)
 iso = df.index.isocalendar()
 df["ISO_YEAR"], df["ISO_WEEK"] = iso["year"].astype(int), iso["week"].astype(int)
 report["inf_all_status_counts"] = df["inf_all_status"].value_counts().to_dict()
@@ -111,7 +123,7 @@ for src, (a, b) in CLIM_WINDOW.items():
     clim = w[m & w["ISO_YEAR"].between(a, b)].groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean()
     w.loc[m, "temp_anom"] = w.loc[m, "temperature_C"].to_numpy() - clim.reindex(w.loc[m, "ISO_WEEK"])["temperature_C"].to_numpy()
     w.loc[m, "hum_anom"] = w.loc[m, "humidity_%"].to_numpy() - clim.reindex(w.loc[m, "ISO_WEEK"])["humidity_%"].to_numpy()
-seam = (w[w["source"] == "open-meteo"].query("2020 <= ISO_YEAR <= 2025").groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean()
+seam = (w[w["source"] == "open-meteo"].query("2019 <= ISO_YEAR <= 2023").groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean()
         - w[w["source"] == "noaa"].query("2010 <= ISO_YEAR <= 2018").groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean())
 report["weather_source_offset_openmeteo_minus_noaa"] = {k: round(float(v), 2) for k, v in seam.mean().items()}
 df = df.reset_index().merge(
@@ -119,8 +131,8 @@ df = df.reset_index().merge(
     on=["ISO_YEAR", "ISO_WEEK"], how="left")
 report["weeks_without_weather"] = int(df["temperature_C"].isna().sum())
 
-cols = ["ISO_WEEKSTARTDATE", "ISO_YEAR", "ISO_WEEK", "inf_all_status", "target_valid", "low_volume",
-        "positivity_rate", "INF_ALL", "INF_A", "INF_B", "INF_NEGATIVE", "SPEC_PROCESSED_NB", "SPEC_RECEIVED_NB",
+cols = ["ISO_WEEKSTARTDATE", "ISO_YEAR", "ISO_WEEK", "inf_all_status", "inf_all_zero_inferred",
+        "target_valid", "low_volume", "positivity_rate", "INF_ALL_raw", "INF_ALL", "INF_A", "INF_B", "INF_NEGATIVE", "SPEC_PROCESSED_NB", "SPEC_RECEIVED_NB",
         "share_A", "log_tests", "log_received", "RSV", "rsv_reported",
         "temperature_C", "humidity_%", "temp_anom", "hum_anom", "weather_source"]
 df[cols].to_csv(OUT_DIR / "flu_weekly_v2.csv", index=False)

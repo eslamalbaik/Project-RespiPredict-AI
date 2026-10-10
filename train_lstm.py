@@ -1,4 +1,8 @@
-"""Train an LSTM forecaster on the real WHO influenza series
+"""v1 - SUPERSEDED by the LSTM in experiments/positivity_rate/run_experiment.py.
+Inputs come from the v1 dataset (zero-filled INF_ALL, interpolated 2020 gap
+weeks whose values use the following week) and the target is the INF_ALL count.
+
+Train an LSTM forecaster on the real WHO influenza series
 (Data Set/flu_train_real.csv + flu_test_real.csv), per doc section 3.6.3.
 
 Fixes a leakage issue from build_modeling_dataset.py: that script normalized

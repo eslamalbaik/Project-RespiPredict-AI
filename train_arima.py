@@ -1,4 +1,8 @@
-"""Train ARIMA baseline on the real WHO influenza series (doc section 3.6.1).
+"""v1 - SUPERSEDED by the ARIMA in experiments/positivity_rate/run_experiment.py.
+Fits on the v1 INF_ALL series, whose 3 missing 2020 weeks were interpolated
+from the following week and whose blanks were zero-filled.
+
+Train ARIMA baseline on the real WHO influenza series (doc section 3.6.1).
 
 Uses the same chronological train/test split as the LSTM run (398/100 weeks)
 so all three models are compared on identical held-out weeks.

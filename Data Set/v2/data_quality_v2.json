@@ -35,8 +35,8 @@
   "target_valid_weeks": 474,
   "target_valid_but_zero": 24,
   "weather_source_offset_openmeteo_minus_noaa": {
-    "temperature_C": -0.88,
-    "humidity_%": 4.47
+    "temperature_C": -0.97,
+    "humidity_%": 4.99
   },
   "weeks_without_weather": 0
 }

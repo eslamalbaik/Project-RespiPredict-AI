@@ -1,4 +1,11 @@
-"""Build a modeling-ready dataset from REAL data only (no fabricated
+"""v1 - SUPERSEDED by experiments/positivity_rate/build_dataset_v2.py. Known leakage
+kept here for the record: min-max scaling over the full series (train+test),
+bfill on lag features (copies future values backwards), cases_roll4 includes
+the current week, and linear interpolation of the 3 missing 2020 weeks uses the
+week after the gap. Blank INF_ALL is also zero-filled without checking
+INF_NEGATIVE. Do not use these outputs for reported results.
+
+Build a modeling-ready dataset from REAL data only (no fabricated
 environmental variables). Sources: the cleaned WHO surveillance file, joined
 with real weekly temperature_C / humidity_% derived from the Saudi hourly
 weather archive (see clean_weather_data.py).

@@ -12,8 +12,9 @@ Missing-value logic (domain-specific, not generic imputation):
   ILI_ACTIVITY): never reported for Saudi Arabia in this export. Dropped — a column
   with zero information cannot help a model.
 - SPEC_PROCESSED_NB (2 missing rows, 2020 wk30-31): no specimen report that week.
-  Filled from SPEC_RECEIVED_NB (received == processed is true for 458/496 non-missing
-  rows), the closest available proxy.
+  Filled from SPEC_RECEIVED_NB. NOTE (v2 audit): received == processed in only
+  36/493 rows (received > processed in 457, median processed/received = 0.957), so
+  the earlier '458/496' claim was wrong. v2 keeps these 2 weeks as unknown instead.
 """
 import pandas as pd
 
