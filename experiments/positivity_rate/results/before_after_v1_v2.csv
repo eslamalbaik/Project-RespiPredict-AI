@@ -1,0 +1,12 @@
+metric,v1,v2
+weeks with INF_ALL = 0,47.0,42
+zeros that were really unknown or interpolated,5.0,0
+weeks flagged inf_all_zero_inferred,0.0,42
+weeks used as training/evaluation target,498.0,474
+structural zeros in AH1 (2017+),492.0,not used
+structural zeros in AH3 (2017+),322.0,not used
+structural zeros in BVIC_NODEL (2017+),322.0,not used
+structural zeros in RSV (2017+),304.0,flagged by rsv_reported
+leakage sources,8.0,0
+v1 Random Forest R2 on v1 test,0.908,n/a (target changed)
+repeat-last-week R2 on the same v1 test,0.871,n/a
