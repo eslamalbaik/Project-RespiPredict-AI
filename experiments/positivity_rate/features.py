@@ -43,6 +43,10 @@ def build_features(df):
     F["temp_anom_roll4"] = df["temp_anom"].rolling(4, min_periods=1).mean()
     F["hum_anom_roll4"] = df["hum_anom"].rolling(4, min_periods=1).mean()
     F["covid"] = ((df.index >= COVID[0]) & (df.index <= COVID[1])).astype(int)
+    # 2022+ only (NaN before subtype/RSV reporting became consistent)
+    for c in ["share_H3", "share_H1pdm", "share_BVic", "log_rsv"]:
+        F[c] = df[c]
+    F["rsv_growth"] = df["log_rsv"] - df["log_rsv"].shift(1)
     return F, y
 
 
@@ -52,6 +56,8 @@ FEATURE_SETS["F2_+composition_tests"] = FEATURE_SETS["F1_positivity_lags"] + [
     "share_A_lag0", "share_A_roll4", "log_tests_lag0", "tests_growth"]
 FEATURE_SETS["F3_+weather"] = FEATURE_SETS["F2_+composition_tests"] + [
     "temp_anom", "hum_anom", "temp_anom_roll4", "hum_anom_roll4"]
+FEATURE_SETS["F4_+subtypes_rsv_2022+"] = FEATURE_SETS["F2_+composition_tests"] + [
+    "share_H3", "share_H1pdm", "share_BVic", "log_rsv", "rsv_growth"]
 SEASONAL = ["woy_sin", "woy_cos"]  # calendar week of the TARGET week: known in advance
 
 

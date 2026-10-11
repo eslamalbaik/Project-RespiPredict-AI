@@ -1,0 +1,13 @@
+h,nominal,method,coverage,coverage_peak_weeks,mean_width_pp
+1,0.8,absolute,0.872,0.618,6.292
+1,0.8,level-scaled,0.744,0.882,6.548
+1,0.95,absolute,0.955,0.853,12.954
+1,0.95,level-scaled,0.947,0.971,11.888
+2,0.8,absolute,0.82,0.441,8.537
+2,0.8,level-scaled,0.722,0.706,8.514
+2,0.95,absolute,0.955,0.824,17.201
+2,0.95,level-scaled,0.91,0.941,15.147
+4,0.8,absolute,0.812,0.5,11.301
+4,0.8,level-scaled,0.759,0.735,13.149
+4,0.95,absolute,0.947,0.794,21.979
+4,0.95,level-scaled,0.917,0.853,21.85

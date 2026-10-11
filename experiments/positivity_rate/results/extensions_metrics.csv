@@ -1,0 +1,31 @@
+h,experiment,variant,n,MAE_pp,RMSE_pp,MAE_top25pct_weeks_pp,skill_MAE_vs_persistence
+1,reference,persistence,133,1.804,2.748,3.163,0.0
+1,A_target,level (current),133,1.942,2.798,3.444,-0.077
+1,A_target,delta y(t+h)-y(t),133,1.936,2.79,3.432,-0.073
+1,A_target,logit,133,2.539,4.117,5.188,-0.408
+1,B_weights,"weights=min(n,300)/300",133,1.86,2.626,3.088,-0.031
+1,B_weights,weights + low-volume targets,133,1.861,2.625,3.086,-0.032
+1,C_2022+,"F2, all history",133,1.942,2.798,3.444,-0.077
+1,C_2022+,"F2, trained 2022-06+",133,2.007,2.639,2.887,-0.113
+1,C_2022+,"F4 subtypes+RSV, trained 2022-06+",133,2.159,2.944,2.882,-0.197
+1,C_2022+,"F4 subtypes+RSV, all history",133,2.101,3.037,3.308,-0.165
+2,reference,persistence,133,2.572,4.313,5.629,0.0
+2,A_target,level (current),133,2.661,4.093,5.674,-0.035
+2,A_target,delta y(t+h)-y(t),133,2.657,4.084,5.667,-0.033
+2,A_target,logit,133,3.085,5.068,6.904,-0.2
+2,B_weights,"weights=min(n,300)/300",133,2.64,3.823,5.096,-0.027
+2,B_weights,weights + low-volume targets,133,2.64,3.823,5.094,-0.027
+2,C_2022+,"F2, all history",133,2.661,4.093,5.674,-0.035
+2,C_2022+,"F2, trained 2022-06+",133,3.025,3.971,4.601,-0.176
+2,C_2022+,"F4 subtypes+RSV, trained 2022-06+",133,3.097,4.214,4.738,-0.204
+2,C_2022+,"F4 subtypes+RSV, all history",133,2.847,4.335,5.9,-0.107
+4,reference,persistence,133,4.254,7.278,9.084,0.0
+4,A_target,level (current),133,3.887,6.009,7.731,0.086
+4,A_target,delta y(t+h)-y(t),133,3.879,6.0,7.719,0.088
+4,A_target,logit,133,4.178,6.768,9.505,0.018
+4,B_weights,"weights=min(n,300)/300",133,4.123,5.818,7.09,0.031
+4,B_weights,weights + low-volume targets,133,4.121,5.819,7.094,0.031
+4,C_2022+,"F2, all history",133,3.887,6.009,7.731,0.086
+4,C_2022+,"F2, trained 2022-06+",133,5.241,6.602,7.48,-0.232
+4,C_2022+,"F4 subtypes+RSV, trained 2022-06+",133,5.474,7.215,8.638,-0.287
+4,C_2022+,"F4 subtypes+RSV, all history",133,4.558,6.859,9.09,-0.071

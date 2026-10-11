@@ -53,6 +53,7 @@ RAW = ROOT / "Data Set" / "Data Set" / "saudi_influenza_who_2015_2026.csv"
 WEATHER = ROOT / "Data Set" / "saudi_weather_weekly.csv"
 OUT_DIR = ROOT / "Data Set" / "v2"
 START_YEAR = 2017
+SUBTYPE_START = pd.Timestamp("2022-05-30")  # first week BVIC_NODEL is reported
 # Anomaly climatology must not see the test period (checked below)
 assert all(b < TEST_START.year for _, b in CLIM_WINDOW.values())
 
@@ -115,6 +116,14 @@ df["share_A"] = df["INF_A"] / df["INF_ALL"].where(df["INF_ALL"] > 0)
 df["log_tests"] = np.log1p(df["SPEC_PROCESSED_NB"])
 df["log_received"] = np.log1p(df["SPEC_RECEIVED_NB"])
 df["rsv_reported"] = df["RSV"].notna().astype(int)  # RSV blank before 2022 = not under surveillance
+df["log_rsv"] = np.log1p(df["RSV"])  # NaN stays NaN: no RSV denominator to tell 0 from unreported
+# Subtype composition, only from SUBTYPE_START (all subtype columns reported consistently from then on;
+# before it, a blank means "not subtyped"). Subtypes sum exactly to INF_A / INF_B, so a blank
+# inside the window is a real 0 when the parent total is known.
+sub_ok = (df.index >= SUBTYPE_START) & (df["INF_A"] > 0)
+df["share_H3"] = (df["AH3"].fillna(0) / df["INF_A"]).where(sub_ok)
+df["share_H1pdm"] = (df["AH1N12009"].fillna(0) / df["INF_A"]).where(sub_ok)
+df["share_BVic"] = (df["BVIC_NODEL"].fillna(0) / df["INF_B"]).where((df.index >= SUBTYPE_START) & (df["INF_B"] > 0))
 
 # --- Weather + per-source anomalies -------------------------------------------
 w = pd.read_csv(WEATHER)
@@ -133,7 +142,8 @@ report["weeks_without_weather"] = int(df["temperature_C"].isna().sum())
 
 cols = ["ISO_WEEKSTARTDATE", "ISO_YEAR", "ISO_WEEK", "inf_all_status", "inf_all_zero_inferred",
         "target_valid", "low_volume", "positivity_rate", "INF_ALL_raw", "INF_ALL", "INF_A", "INF_B", "INF_NEGATIVE", "SPEC_PROCESSED_NB", "SPEC_RECEIVED_NB",
-        "share_A", "log_tests", "log_received", "RSV", "rsv_reported",
+        "share_A", "log_tests", "log_received", "RSV", "rsv_reported", "log_rsv",
+        "AH1N12009", "AH3", "ANOTSUBTYPED", "BVIC_NODEL", "BNOTDETERMINED", "share_H3", "share_H1pdm", "share_BVic",
         "temperature_C", "humidity_%", "temp_anom", "hum_anom", "weather_source"]
 df[cols].to_csv(OUT_DIR / "flu_weekly_v2.csv", index=False)
 (OUT_DIR / "data_quality_v2.json").write_text(json.dumps(report, indent=2, default=str))
