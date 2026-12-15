@@ -5,6 +5,9 @@ Writes to experiments/positivity_rate/figures/:
     fig_system_architecture.png  end-to-end system, data -> dashboard (Ch. 5)
     fig_framework.png            replacement for Figure 2.3 (Ch. 2)
     fig_lstm_architecture.png    the LSTM as implemented (Ch. 5)
+    fig_preprocessing.png        preprocessing pipeline (Ch. 3, Figure 3.2)
+    fig_target_features.png      target, predictors and baselines (Ch. 3, Figure 3.3)
+    fig_models.png               candidate models and selection (Ch. 3, Figure 3.4)
 """
 import sys
 from pathlib import Path
@@ -168,10 +171,70 @@ def lstm(hidden_by_h):
     fig.savefig(FIG / "fig_lstm_architecture.png", dpi=200); plt.close(fig)
 
 
+# ------------------------------------------------------------------ Ch.3 figures
+def preprocessing():
+    fig, ax = canvas(12, 3.0)
+    ax.text(.5, .96, "Preprocessing pipeline (weekly, leakage-safe)", ha="center", va="top", fontsize=12, weight="bold")
+    steps = [("Raw data", "WHO FluNet KSA\n(weekly specimens,\nINF A / INF B)\nNOAA + Open-Meteo\nweather", C["data"]),
+             ("3.4.1 Missing values", "continuous ISO-week\ncalendar; missing\n= NaN, never 0;\nimplied zeros\nflagged", C["proc"]),
+             ("3.4.2 Integration", "merge surveillance\nand weather on\nISO year + week", C["proc"]),
+             ("3.4.3 Transformation", "positivity rate;\n< 10 specimens ->\nnot a target;\nweather anomalies\n(clim. <= 2022)", C["proc"]),
+             ("3.4.4 Features", "lags 0-3, roll-4,\ndiff, A-share,\ntests, anomalies,\nseason sin/cos", C["proc"]),
+             ("3.4.6 Split", "train <= 2022\nvalidation 2023\ntest 2024+\n(chronological)", C["eval"])]
+    w, gap = .135, .03
+    x0 = (1 - (len(steps) * w + (len(steps) - 1) * gap)) / 2
+    for i, (t, sub, c) in enumerate(steps):
+        x = x0 + i * (w + gap)
+        box(ax, x, .2, w, .62, t + "\n\n" + sub, c, fs=9, lh=.1)
+        if i:
+            arrow(ax, (x - gap + .003, .51), (x - .003, .51))
+    ax.text(.5, .07, "No interpolation, no back-filling and no global scaling: imputation and standardisation are fitted "
+            "inside each training fold (3.4.7)", ha="center", fontsize=8.5, style="italic", color="#333")
+    fig.savefig(FIG / "fig_preprocessing.png", dpi=200); plt.close(fig)
+
+
+def target_features():
+    fig, ax = canvas(12, 3.5)
+    ax.text(.5, .965, "Target variable, predictor sets and baseline models", ha="center", va="top", fontsize=12, weight="bold")
+    box(ax, .02, .12, .2, .72, "Target\n\npositivity rate of\nweek t + h\n\ny(t+h) = P / N\n\nh = 1, 2, 4 weeks\n"
+        "valid if N >= 10", C["out"], fs=9.5, lh=.08)
+    box(ax, .27, .12, .46, .72, "Predictor sets (known at the end of week t)", C["proc"], fs=10, lh=.08)
+    cols = [("F1: positivity history", "pos_lag0..lag3\npos_roll4, pos_diff1\nobs_missing\ncovid flag"),
+            ("F2 = F1 +", "share_A_lag0\nshare_A_roll4\nlog_tests_lag0\ntests_growth"),
+            ("F3 = F2 + weather", "temp_anom\nhum_anom\ntemp_anom_roll4\nhum_anom_roll4")]
+    for i, (t, sub) in enumerate(cols):
+        box(ax, .29 + i * .15, .22, .125, .48, t + "\n\n" + sub, "#ffffff", fs=8.5, lh=.08)
+    ax.text(.5, .15, "+ calendar terms sin / cos of the target week (all models)", ha="center", fontsize=8.5, color="#333")
+    box(ax, .78, .12, .2, .72, "Baselines\n\nPersistence:\ny(t+h) = y(t)\n\nSeasonal naive:\ny(t+h) = y(t+h-52)\n\n"
+        "Climatology:\nmean of the same\ncalendar week in\npast years", C["eval"], fs=9, lh=.07)
+    arrow(ax, (.22, .48), (.27, .48), style="<|-")
+    arrow(ax, (.73, .48), (.78, .48), style="<|-|>", ls="--")
+    fig.savefig(FIG / "fig_target_features.png", dpi=200); plt.close(fig)
+
+
+def models_fig():
+    fig, ax = canvas(12, 3.8)
+    ax.text(.5, .965, "Candidate models, selection on validation and test evaluation", ha="center", va="top", fontsize=12, weight="bold")
+    ms = [("ARIMA(2,0,1)", "statistical model of\nthe positivity series;\nKalman filter handles\nmissing weeks"),
+          ("Ridge regression", "regularised linear\nmodel; alpha in\n{0.1, 1, 10, 100}"),
+          ("Gradient boosting", "HistGradientBoosting\nshallow trees\n(depth 2 or 3)"),
+          ("LSTM", "1 layer, 16 or 32\nhidden units,\n8-week input window")]
+    for i, (t, sub) in enumerate(ms):
+        box(ax, .03 + i * .24, .5, .2, .36, t + "\n\n" + sub, C["model"], fs=9.5, lh=.07)
+        arrow(ax, (.13 + i * .24, .5), (.13 + i * .24, .42))
+    box(ax, .03, .25, .92, .16, "Rolling-origin forecasts on validation (2023): choose model, feature set, hyperparameters and COVID handling "
+        "with the lowest validation MAE, separately for h = 1, 2, 4", C["eval"], fs=9.5, bold_first=False)
+    arrow(ax, (.49, .25), (.49, .19))
+    box(ax, .03, .03, .92, .15, "Single evaluation on the test period (2024+): MAE, RMSE, skill vs persistence, block-bootstrap and "
+        "Diebold-Mariano tests, peak timing / magnitude, conformal prediction intervals", C["out"], fs=9.5, bold_first=False)
+    fig.savefig(FIG / "fig_models.png", dpi=200); plt.close(fig)
+
+
 if __name__ == "__main__":
     s = pd.read_csv(HERE / "results" / "selection.csv")
     sel = s[s.role == "selected"]
     lb = s[s.role == "best_LSTM"]
     hidden = {int(r.h): int(str(r.params).split("=")[1]) for r in lb.itertuples()} or {1: 32}
     split_timeline(); system_architecture(sel); framework(); lstm(hidden)
+    preprocessing(); target_features(); models_fig()
     print("written:", *sorted(p.name for p in FIG.glob("*.png")))
