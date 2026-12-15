@@ -1,0 +1,73 @@
+h,which,model,method,calibration,nominal,coverage,coverage_top25pct_weeks,coverage_other_weeks,mean_width_pp,n
+1,selected,"RandomForest [F3, target=delta;weighted=1]",absolute,static (validation 2022-23),0.8,0.925,0.794,0.97,7.437,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",absolute,rolling (last 104 realised),0.8,0.88,0.706,0.939,5.739,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",level-scaled,static (validation 2022-23),0.8,0.872,0.941,0.848,7.338,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",level-scaled,rolling (last 104 realised),0.8,0.729,0.824,0.697,5.599,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",absolute,static (validation 2022-23),0.95,0.985,0.941,1.0,13.309,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",absolute,rolling (last 104 realised),0.95,0.955,0.882,0.98,10.747,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",level-scaled,static (validation 2022-23),0.95,0.992,1.0,0.99,16.918,133
+1,selected,"RandomForest [F3, target=delta;weighted=1]",level-scaled,rolling (last 104 realised),0.95,0.955,1.0,0.939,9.909,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,static (validation 2022-23),0.8,0.91,0.735,0.97,8.616,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,rolling (last 104 realised),0.8,0.865,0.618,0.949,6.334,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,static (validation 2022-23),0.8,0.88,0.971,0.848,9.264,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,rolling (last 104 realised),0.8,0.737,0.882,0.687,6.532,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,static (validation 2022-23),0.95,0.977,0.912,1.0,14.394,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,rolling (last 104 realised),0.95,0.955,0.853,0.99,12.858,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,static (validation 2022-23),0.95,0.992,1.0,0.99,20.189,133
+1,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,rolling (last 104 realised),0.95,0.94,0.971,0.929,11.974,133
+1,persistence,persistence,absolute,static (validation 2022-23),0.8,0.902,0.706,0.97,8.045,133
+1,persistence,persistence,absolute,rolling (last 104 realised),0.8,0.85,0.559,0.949,6.12,133
+1,persistence,persistence,level-scaled,static (validation 2022-23),0.8,0.88,0.912,0.869,8.001,133
+1,persistence,persistence,level-scaled,rolling (last 104 realised),0.8,0.759,0.882,0.717,5.736,133
+1,persistence,persistence,absolute,static (validation 2022-23),0.95,0.985,0.941,1.0,14.153,133
+1,persistence,persistence,absolute,rolling (last 104 realised),0.95,0.962,0.882,0.99,11.535,133
+1,persistence,persistence,level-scaled,static (validation 2022-23),0.95,0.992,1.0,0.99,18.136,133
+1,persistence,persistence,level-scaled,rolling (last 104 realised),0.95,0.91,0.882,0.919,10.003,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],absolute,static (validation 2022-23),0.8,0.842,0.5,0.96,9.178,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],absolute,rolling (last 104 realised),0.8,0.805,0.412,0.939,7.958,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],level-scaled,static (validation 2022-23),0.8,0.684,0.824,0.636,8.093,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],level-scaled,rolling (last 104 realised),0.8,0.722,0.765,0.707,8.573,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],absolute,static (validation 2022-23),0.95,0.97,0.912,0.99,17.116,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],absolute,rolling (last 104 realised),0.95,0.94,0.794,0.99,15.871,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],level-scaled,static (validation 2022-23),0.95,0.992,0.971,1.0,19.685,133
+2,selected,Ensemble [members=all6;rule=top3;setup=tuned],level-scaled,rolling (last 104 realised),0.95,0.902,0.912,0.899,14.377,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,static (validation 2022-23),0.8,0.895,0.647,0.98,11.768,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,rolling (last 104 realised),0.8,0.82,0.441,0.949,8.556,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,static (validation 2022-23),0.8,0.887,0.912,0.879,12.275,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,rolling (last 104 realised),0.8,0.744,0.794,0.727,8.576,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,static (validation 2022-23),0.95,0.955,0.824,1.0,18.141,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,rolling (last 104 realised),0.95,0.955,0.824,1.0,17.487,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,static (validation 2022-23),0.95,1.0,1.0,1.0,24.59,133
+2,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,rolling (last 104 realised),0.95,0.902,0.941,0.889,15.144,133
+2,persistence,persistence,absolute,static (validation 2022-23),0.8,0.872,0.588,0.97,10.245,133
+2,persistence,persistence,absolute,rolling (last 104 realised),0.8,0.827,0.441,0.96,8.622,133
+2,persistence,persistence,level-scaled,static (validation 2022-23),0.8,0.902,0.853,0.919,9.536,133
+2,persistence,persistence,level-scaled,rolling (last 104 realised),0.8,0.774,0.765,0.778,7.65,133
+2,persistence,persistence,absolute,static (validation 2022-23),0.95,0.962,0.882,0.99,17.552,133
+2,persistence,persistence,absolute,rolling (last 104 realised),0.95,0.932,0.794,0.98,16.02,133
+2,persistence,persistence,level-scaled,static (validation 2022-23),0.95,1.0,1.0,1.0,23.207,133
+2,persistence,persistence,level-scaled,rolling (last 104 realised),0.95,0.925,0.853,0.949,13.996,133
+4,selected,SARIMAX,absolute,static (validation 2022-23),0.8,0.85,0.588,0.939,12.257,133
+4,selected,SARIMAX,absolute,rolling (last 104 realised),0.8,0.789,0.5,0.889,11.557,133
+4,selected,SARIMAX,level-scaled,static (validation 2022-23),0.8,0.662,0.735,0.636,12.151,133
+4,selected,SARIMAX,level-scaled,rolling (last 104 realised),0.8,0.662,0.706,0.646,13.113,133
+4,selected,SARIMAX,absolute,static (validation 2022-23),0.95,0.955,0.824,1.0,21.487,133
+4,selected,SARIMAX,absolute,rolling (last 104 realised),0.95,0.925,0.706,1.0,20.647,133
+4,selected,SARIMAX,level-scaled,static (validation 2022-23),0.95,0.992,0.971,1.0,31.138,133
+4,selected,SARIMAX,level-scaled,rolling (last 104 realised),0.95,0.91,0.912,0.909,24.881,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,static (validation 2022-23),0.8,0.857,0.588,0.949,15.298,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,rolling (last 104 realised),0.8,0.82,0.5,0.929,11.224,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,static (validation 2022-23),0.8,0.872,0.824,0.889,16.734,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,rolling (last 104 realised),0.8,0.759,0.735,0.768,13.143,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,static (validation 2022-23),0.95,0.955,0.824,1.0,23.402,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",absolute,rolling (last 104 realised),0.95,0.955,0.824,1.0,22.293,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,static (validation 2022-23),0.95,0.992,0.971,1.0,34.896,133
+4,reference Ridge,"Ridge [F2, target=level;weighted=0]",level-scaled,rolling (last 104 realised),0.95,0.917,0.853,0.939,21.924,133
+4,persistence,persistence,absolute,static (validation 2022-23),0.8,0.857,0.647,0.929,14.636,133
+4,persistence,persistence,absolute,rolling (last 104 realised),0.8,0.812,0.471,0.929,12.372,133
+4,persistence,persistence,level-scaled,static (validation 2022-23),0.8,0.857,0.676,0.919,12.608,133
+4,persistence,persistence,level-scaled,rolling (last 104 realised),0.8,0.797,0.588,0.869,10.62,133
+4,persistence,persistence,absolute,static (validation 2022-23),0.95,0.932,0.794,0.98,23.681,133
+4,persistence,persistence,absolute,rolling (last 104 realised),0.95,0.925,0.765,0.98,24.792,133
+4,persistence,persistence,level-scaled,static (validation 2022-23),0.95,0.977,0.912,1.0,33.562,133
+4,persistence,persistence,level-scaled,rolling (last 104 realised),0.95,0.925,0.765,0.98,22.738,133

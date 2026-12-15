@@ -1,0 +1,106 @@
+h,model,season,period,actual_peak_week,actual_peak_pp,pred_peak_week,pred_peak_pp,peak_timing_error_weeks,peak_magnitude_error_pp,error_at_actual_peak_week_pp
+1,"selected: RandomForest [F3, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-05-30,21.341,1,-1.387,-10.693
+1,"selected: RandomForest [F3, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-07,25.668,1,-0.076,-2.412
+1,"selected: RandomForest [F3, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-10-30,32.615,1,-0.799,-2.296
+1,"selected: RandomForest [F3, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-03,27.492,1,-3.682,-9.356
+1,"selected: RandomForest [F3, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-03,36.309,1,-0.46,-5.155
+1,persistence,2021/22,validation,2022-05-23,22.727,2022-05-30,22.727,1,0.0,-9.492
+1,persistence,2022/23,validation,2022-10-31,25.744,2022-11-07,25.744,1,0.0,-1.927
+1,persistence,2023/24,validation,2023-10-23,33.415,2023-10-30,33.415,1,0.0,-2.337
+1,persistence,2024/25,test,2025-01-27,31.174,2025-02-03,31.174,1,0.0,-7.552
+1,persistence,2025/26,test,2025-10-27,36.768,2025-11-03,36.768,1,0.0,-4.67
+1,"best Ridge: Ridge [F1, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-06-13,21.96,3,-0.767,-11.256
+1,"best Ridge: Ridge [F1, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-07,24.724,1,-1.02,-2.449
+1,"best Ridge: Ridge [F1, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-10-30,31.436,1,-1.978,-4.124
+1,"best Ridge: Ridge [F1, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-03,28.158,1,-3.015,-8.554
+1,"best Ridge: Ridge [F1, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-03,35.396,1,-1.372,-5.47
+1,"best LightGBM: LightGBM [F2, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-05-30,18.853,1,-3.874,-13.606
+1,"best LightGBM: LightGBM [F2, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-14,26.464,2,0.72,-2.496
+1,"best LightGBM: LightGBM [F2, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-10-30,31.222,1,-2.192,-4.623
+1,"best LightGBM: LightGBM [F2, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-03,25.76,1,-5.414,-8.545
+1,"best LightGBM: LightGBM [F2, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-10,35.027,2,-1.741,-6.848
+1,best SARIMAX: SARIMAX,2021/22,validation,2022-05-23,22.727,2022-05-30,21.755,1,-0.972,-10.469
+1,best SARIMAX: SARIMAX,2022/23,validation,2022-10-31,25.744,2022-11-07,24.289,1,-1.456,-1.708
+1,best SARIMAX: SARIMAX,2023/24,validation,2023-10-23,33.415,2023-10-30,31.42,1,-1.995,-3.908
+1,best SARIMAX: SARIMAX,2024/25,test,2025-01-27,31.174,2025-02-03,27.525,1,-3.649,-9.921
+1,best SARIMAX: SARIMAX,2025/26,test,2025-10-27,36.768,2025-11-03,34.358,1,-2.41,-6.321
+1,"best LSTM: LSTM [F2, hidden=16]",2021/22,validation,2022-05-23,22.727,2022-06-13,16.724,3,-6.003,-16.501
+1,"best LSTM: LSTM [F2, hidden=16]",2022/23,validation,2022-10-31,25.744,2022-11-07,19.79,1,-5.955,-7.507
+1,"best LSTM: LSTM [F2, hidden=16]",2023/24,validation,2023-10-23,33.415,2023-10-30,24.553,1,-8.862,-10.611
+1,"best LSTM: LSTM [F2, hidden=16]",2024/25,test,2025-01-27,31.174,2025-02-03,21.932,1,-9.242,-13.066
+1,"best LSTM: LSTM [F2, hidden=16]",2025/26,test,2025-10-27,36.768,2025-11-03,30.356,1,-6.412,-8.5
+1,best Ensemble: Ensemble [members=all6;rule=median;setup=tuned],2021/22,validation,2022-05-23,22.727,2022-06-13,21.582,3,-1.145,-10.932
+1,best Ensemble: Ensemble [members=all6;rule=median;setup=tuned],2022/23,validation,2022-10-31,25.744,2022-11-07,24.755,1,-0.989,-2.43
+1,best Ensemble: Ensemble [members=all6;rule=median;setup=tuned],2023/24,validation,2023-10-23,33.415,2023-10-30,31.428,1,-1.986,-4.014
+1,best Ensemble: Ensemble [members=all6;rule=median;setup=tuned],2024/25,test,2025-01-27,31.174,2025-02-03,27.841,1,-3.332,-8.66
+1,best Ensemble: Ensemble [members=all6;rule=median;setup=tuned],2025/26,test,2025-10-27,36.768,2025-11-03,35.41,1,-1.358,-5.518
+2,selected: Ensemble [members=all6;rule=top3;setup=tuned],2021/22,validation,2022-05-23,22.727,2022-06-20,20.33,4,-2.398,-15.506
+2,selected: Ensemble [members=all6;rule=top3;setup=tuned],2022/23,validation,2022-10-31,25.744,2022-11-07,26.15,1,0.405,-1.849
+2,selected: Ensemble [members=all6;rule=top3;setup=tuned],2023/24,validation,2023-10-23,33.415,2023-11-06,30.487,2,-2.927,-7.713
+2,selected: Ensemble [members=all6;rule=top3;setup=tuned],2024/25,test,2025-01-27,31.174,2025-02-10,25.697,2,-5.477,-9.934
+2,selected: Ensemble [members=all6;rule=top3;setup=tuned],2025/26,test,2025-10-27,36.768,2025-11-17,33.65,3,-3.118,-7.1
+2,persistence,2021/22,validation,2022-05-23,22.727,2022-06-06,22.727,2,0.0,-15.751
+2,persistence,2022/23,validation,2022-10-31,25.744,2022-11-14,25.744,2,0.0,-5.546
+2,persistence,2023/24,validation,2023-10-23,33.415,2023-11-06,33.415,2,0.0,-5.317
+2,persistence,2024/25,test,2025-01-27,31.174,2025-02-10,31.174,2,0.0,-8.554
+2,persistence,2025/26,test,2025-10-27,36.768,2025-11-10,36.768,2,0.0,-8.226
+2,"best Ridge: Ridge [F1, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-06-20,21.051,4,-1.676,-15.732
+2,"best Ridge: Ridge [F1, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-14,24.181,2,-1.563,-5.602
+2,"best Ridge: Ridge [F1, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-11-06,31.039,2,-2.376,-7.855
+2,"best Ridge: Ridge [F1, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-10,25.818,2,-5.356,-10.778
+2,"best Ridge: Ridge [F1, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-10,33.635,2,-3.133,-8.87
+2,"best RandomForest: RandomForest [F1, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-06-20,19.011,4,-3.716,-15.854
+2,"best RandomForest: RandomForest [F1, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-14,27.888,2,2.143,-0.949
+2,"best RandomForest: RandomForest [F1, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-11-06,34.502,2,1.088,-4.091
+2,"best RandomForest: RandomForest [F1, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-10,25.058,2,-6.116,-10.487
+2,"best RandomForest: RandomForest [F1, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-17,32.603,3,-4.165,-5.725
+2,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-06-20,19.97,4,-2.757,-15.578
+2,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-07,28.848,1,3.103,1.069
+2,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-11-06,34.986,2,1.571,-5.007
+2,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-17,22.152,3,-9.022,-10.762
+2,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-10,32.803,2,-3.965,-4.962
+2,best SARIMAX: SARIMAX,2021/22,validation,2022-05-23,22.727,2022-06-06,18.689,2,-4.038,-14.914
+2,best SARIMAX: SARIMAX,2022/23,validation,2022-10-31,25.744,2022-11-14,23.646,2,-2.098,-5.668
+2,best SARIMAX: SARIMAX,2023/24,validation,2023-10-23,33.415,2023-11-06,29.395,2,-4.02,-7.522
+2,best SARIMAX: SARIMAX,2024/25,test,2025-01-27,31.174,2025-02-10,24.07,2,-7.104,-13.488
+2,best SARIMAX: SARIMAX,2025/26,test,2025-10-27,36.768,2025-11-10,31.807,2,-4.962,-10.612
+2,"best LSTM: LSTM [F2, hidden=16]",2021/22,validation,2022-05-23,22.727,2022-06-20,15.694,4,-7.033,-17.383
+2,"best LSTM: LSTM [F2, hidden=16]",2022/23,validation,2022-10-31,25.744,2022-11-21,16.83,3,-8.914,-13.616
+2,"best LSTM: LSTM [F2, hidden=16]",2023/24,validation,2023-10-23,33.415,2023-11-13,21.82,3,-11.595,-15.77
+2,"best LSTM: LSTM [F2, hidden=16]",2024/25,test,2025-01-27,31.174,2025-02-10,16.251,2,-14.923,-16.88
+2,"best LSTM: LSTM [F2, hidden=16]",2025/26,test,2025-10-27,36.768,2025-11-10,27.536,2,-9.232,-13.822
+4,selected: SARIMAX,2021/22,validation,2022-05-23,22.727,2022-06-20,15.128,4,-7.599,-15.657
+4,selected: SARIMAX,2022/23,validation,2022-10-31,25.744,2022-11-28,21.492,4,-4.252,-9.054
+4,selected: SARIMAX,2023/24,validation,2023-10-23,33.415,2023-11-20,25.883,4,-7.531,-15.183
+4,selected: SARIMAX,2024/25,test,2025-01-27,31.174,2025-02-24,19.325,4,-11.849,-21.397
+4,selected: SARIMAX,2025/26,test,2025-10-27,36.768,2025-11-24,27.544,4,-9.224,-20.731
+4,persistence,2021/22,validation,2022-05-23,22.727,2022-06-20,22.727,4,0.0,-18.727
+4,persistence,2022/23,validation,2022-10-31,25.744,2022-11-28,25.744,4,0.0,-12.069
+4,persistence,2023/24,validation,2023-10-23,33.415,2023-11-20,33.415,4,0.0,-17.004
+4,persistence,2024/25,test,2025-01-27,31.174,2025-02-24,31.174,4,0.0,-16.977
+4,persistence,2025/26,test,2025-10-27,36.768,2025-11-24,36.768,4,0.0,-24.07
+4,"best Ridge: Ridge [F1, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-06-20,20.326,4,-2.401,-16.549
+4,"best Ridge: Ridge [F1, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-28,23.231,4,-2.514,-9.392
+4,"best Ridge: Ridge [F1, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-11-20,27.378,4,-6.036,-15.37
+4,"best Ridge: Ridge [F1, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-24,22.688,4,-8.486,-17.926
+4,"best Ridge: Ridge [F1, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-11-24,29.183,4,-7.585,-20.556
+4,"best RandomForest: RandomForest [F1, target=delta;weighted=0]",2021/22,validation,2022-05-23,22.727,2022-06-20,15.484,4,-7.244,-16.928
+4,"best RandomForest: RandomForest [F1, target=delta;weighted=0]",2022/23,validation,2022-10-31,25.744,2022-11-14,28.273,2,2.529,-1.525
+4,"best RandomForest: RandomForest [F1, target=delta;weighted=0]",2023/24,validation,2023-10-23,33.415,2023-11-13,37.107,3,3.692,-9.886
+4,"best RandomForest: RandomForest [F1, target=delta;weighted=0]",2024/25,test,2025-01-27,31.174,2025-02-24,23.898,4,-7.275,-18.299
+4,"best RandomForest: RandomForest [F1, target=delta;weighted=0]",2025/26,test,2025-10-27,36.768,2025-12-01,28.48,5,-8.288,-20.679
+4,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2021/22,validation,2022-05-23,22.727,2022-06-20,13.477,4,-9.25,-17.984
+4,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2022/23,validation,2022-10-31,25.744,2022-11-14,31.323,2,5.579,1.078
+4,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2023/24,validation,2023-10-23,33.415,2023-11-13,37.673,3,4.258,-10.264
+4,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2024/25,test,2025-01-27,31.174,2025-02-24,21.52,4,-9.654,-17.294
+4,"best LightGBM: LightGBM [F1, target=delta;weighted=1]",2025/26,test,2025-10-27,36.768,2025-12-01,29.987,5,-6.781,-18.168
+4,"best LSTM: LSTM [F2, hidden=16]",2021/22,validation,2022-05-23,22.727,2022-01-03,14.443,-20,-8.284,-20.544
+4,"best LSTM: LSTM [F2, hidden=16]",2022/23,validation,2022-10-31,25.744,2022-07-04,17.879,-17,-7.865,-20.774
+4,"best LSTM: LSTM [F2, hidden=16]",2023/24,validation,2023-10-23,33.415,2023-11-20,18.566,4,-14.849,-25.863
+4,"best LSTM: LSTM [F2, hidden=16]",2024/25,test,2025-01-27,31.174,2025-02-24,14.03,4,-17.143,-22.278
+4,"best LSTM: LSTM [F2, hidden=16]",2025/26,test,2025-10-27,36.768,2025-11-24,22.297,4,-14.471,-24.42
+4,best Ensemble: Ensemble [members=all6;rule=top3;setup=tuned],2021/22,validation,2022-05-23,22.727,2022-06-20,17.78,4,-4.948,-17.104
+4,best Ensemble: Ensemble [members=all6;rule=top3;setup=tuned],2022/23,validation,2022-10-31,25.744,2022-11-14,26.408,2,0.664,-3.167
+4,best Ensemble: Ensemble [members=all6;rule=top3;setup=tuned],2023/24,validation,2023-10-23,33.415,2023-11-13,29.615,3,-3.799,-15.331
+4,best Ensemble: Ensemble [members=all6;rule=top3;setup=tuned],2024/25,test,2025-01-27,31.174,2025-02-24,25.531,4,-5.643,-17.523
+4,best Ensemble: Ensemble [members=all6;rule=top3;setup=tuned],2025/26,test,2025-10-27,36.768,2025-12-01,28.443,5,-8.325,-20.99

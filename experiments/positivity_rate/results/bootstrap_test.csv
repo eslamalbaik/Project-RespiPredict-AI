@@ -1,0 +1,115 @@
+h,period,role,config,n,MAE_model_pp,MAE_persistence_pp,diff_pp,diff_CI95_low,diff_CI95_high,skill_pct,skill_CI95_low_pct,skill_CI95_high_pct,p_bootstrap,DM_stat,p_DM,significant_5pct
+1,validation,selected,"RandomForest [F3, target=delta;weighted=1]",104,2.6267,2.8256,-0.1989,-0.3655,-0.0686,7.0397,2.4293,12.9358,0.0112,-2.2983,0.0236,True
+1,test,selected,"RandomForest [F3, target=delta;weighted=1]",133,1.6524,1.8036,-0.1512,-0.3633,0.0123,8.3841,-0.684,20.1446,0.126,-1.8737,0.0632,False
+1,validation,best_ARIMA,ARIMA,104,2.7922,2.8256,-0.0334,-0.1903,0.1403,1.1813,-4.9647,6.7367,0.6904,-0.3499,0.7271,False
+1,test,best_ARIMA,ARIMA,133,1.9179,1.8036,0.1143,-0.0476,0.2735,-6.3351,-15.1647,2.6377,0.1604,1.4213,0.1576,False
+1,validation,best_ElasticNet,"ElasticNet [F1, target=delta;weighted=1]",104,2.7957,2.8256,-0.0299,-0.1665,0.085,1.0575,-3.0068,5.8909,0.6486,-0.3313,0.7411,False
+1,test,best_ElasticNet,"ElasticNet [F1, target=delta;weighted=1]",133,1.885,1.8036,0.0814,-0.132,0.2844,-4.5148,-15.7679,7.3207,0.4442,1.0771,0.2834,False
+1,validation,best_Ensemble,Ensemble [members=all6;rule=median;setup=tuned],104,2.7205,2.8256,-0.1051,-0.1919,-0.0319,3.7186,1.1288,6.7925,0.0104,-1.6031,0.112,True
+1,test,best_Ensemble,Ensemble [members=all6;rule=median;setup=tuned],133,1.77,1.8036,-0.0336,-0.2082,0.1323,1.8619,-7.3374,11.544,0.6918,-0.4944,0.6218,False
+1,validation,best_HistGBM,"HistGBM [F2, target=delta;weighted=1]",104,2.8864,2.8256,0.0608,-0.1728,0.262,-2.1535,-9.2716,6.1156,0.589,0.3949,0.6937,False
+1,test,best_HistGBM,"HistGBM [F2, target=delta;weighted=1]",133,1.8226,1.8036,0.019,-0.2728,0.2537,-1.0528,-14.069,15.1267,0.8842,0.1834,0.8548,False
+1,validation,best_LSTM,"LSTM [F2, hidden=16]",104,4.1957,2.8256,1.3701,0.644,2.3405,-48.4898,-82.8326,-22.7917,0.0028,4.5678,0.0,True
+1,test,best_LSTM,"LSTM [F2, hidden=16]",133,2.4868,1.8036,0.6832,0.2182,1.1817,-37.8821,-65.5186,-12.0997,0.0052,3.9957,0.0001,True
+1,validation,best_LightGBM,"LightGBM [F2, target=delta;weighted=1]",104,2.7643,2.8256,-0.0613,-0.2861,0.1257,2.1684,-4.4504,10.1248,0.553,-0.4336,0.6655,False
+1,test,best_LightGBM,"LightGBM [F2, target=delta;weighted=1]",133,1.8008,1.8036,-0.0028,-0.2997,0.2375,0.1569,-13.1702,16.6189,0.986,-0.0263,0.9791,False
+1,validation,best_RandomForest,"RandomForest [F3, target=delta;weighted=1]",104,2.6267,2.8256,-0.1989,-0.3641,-0.0703,7.0397,2.4872,12.8869,0.0114,-2.2983,0.0236,True
+1,test,best_RandomForest,"RandomForest [F3, target=delta;weighted=1]",133,1.6524,1.8036,-0.1512,-0.3674,0.0157,8.3841,-0.8688,20.3709,0.1276,-1.8737,0.0632,False
+1,validation,best_Ridge,"Ridge [F1, target=delta;weighted=1]",104,2.8117,2.8256,-0.0138,-0.1651,0.1045,0.4893,-3.6967,5.8426,0.8422,-0.1455,0.8846,False
+1,test,best_Ridge,"Ridge [F1, target=delta;weighted=1]",133,1.8981,1.8036,0.0945,-0.1301,0.3117,-5.2399,-17.2805,7.2144,0.405,1.1847,0.2382,False
+1,validation,best_SARIMAX,SARIMAX,104,2.7173,2.8256,-0.1083,-0.2277,0.0137,3.8311,-0.4856,8.0587,0.0796,-1.2406,0.2176,False
+1,test,best_SARIMAX,SARIMAX,133,1.8749,1.8036,0.0713,-0.1126,0.2603,-3.9554,-14.4314,6.2443,0.4474,0.7879,0.4322,False
+1,validation,reference_Ridge,"Ridge [F2, target=level;weighted=0]",104,2.9941,2.8256,0.1685,-0.1349,0.4396,-5.9635,-15.5593,4.7746,0.2482,1.1589,0.2492,False
+1,test,reference_Ridge,"Ridge [F2, target=level;weighted=0]",133,1.9422,1.8036,0.1386,-0.0937,0.3363,-7.6821,-18.6433,5.1932,0.2042,1.4132,0.16,False
+1,validation,reference_ElasticNet,"ElasticNet [F2, target=level;weighted=0]",104,2.9953,2.8256,0.1698,-0.1437,0.4412,-6.0079,-15.6143,5.0842,0.246,1.1862,0.2383,False
+1,test,reference_ElasticNet,"ElasticNet [F2, target=level;weighted=0]",133,1.9451,1.8036,0.1415,-0.0766,0.3485,-7.8435,-19.325,4.247,0.1964,1.4865,0.1395,False
+1,validation,reference_LightGBM,"LightGBM [F2, target=level;weighted=0]",104,3.1825,2.8256,0.3569,-0.1185,0.8243,-12.6324,-29.1719,4.1945,0.143,1.8201,0.0716,False
+1,test,reference_LightGBM,"LightGBM [F2, target=level;weighted=0]",133,2.0303,1.8036,0.2267,-0.0039,0.4586,-12.5701,-25.4251,0.2137,0.0542,2.1413,0.0341,False
+1,validation,reference_RandomForest,"RandomForest [F2, target=level;weighted=0]",104,3.1686,2.8256,0.343,-0.0517,0.7266,-12.1397,-25.714,1.828,0.0876,2.1444,0.0344,False
+1,test,reference_RandomForest,"RandomForest [F2, target=level;weighted=0]",133,1.9956,1.8036,0.192,-0.039,0.4436,-10.6446,-24.5944,2.1613,0.1144,1.6684,0.0976,False
+1,validation,reference_HistGBM,"HistGBM [F2, target=level;weighted=0]",104,3.3061,2.8256,0.4805,0.0601,0.8592,-17.0059,-30.4067,-2.1279,0.0204,2.4007,0.0182,True
+1,test,reference_HistGBM,"HistGBM [F2, target=level;weighted=0]",133,1.9903,1.8036,0.1867,-0.0156,0.3745,-10.3513,-20.7632,0.8633,0.061,1.6375,0.1039,False
+1,validation,reference_ARIMA,ARIMA,104,2.7922,2.8256,-0.0334,-0.1959,0.1347,1.1813,-4.7684,6.9314,0.6822,-0.3499,0.7271,False
+1,test,reference_ARIMA,ARIMA,133,1.9179,1.8036,0.1143,-0.0474,0.2769,-6.3351,-15.3536,2.6285,0.1678,1.4213,0.1576,False
+1,validation,reference_SARIMAX,SARIMAX,104,2.7173,2.8256,-0.1083,-0.2309,0.0135,3.8311,-0.4778,8.1717,0.081,-1.2406,0.2176,False
+1,test,reference_SARIMAX,SARIMAX,133,1.8749,1.8036,0.0713,-0.1066,0.2618,-3.9554,-14.5129,5.9087,0.4428,0.7879,0.4322,False
+1,validation,reference_LSTM,"LSTM [F2, hidden=32]",104,4.2843,2.8256,1.4587,0.5427,2.2152,-51.625,-78.3996,-19.2069,0.0002,5.1043,0.0,True
+1,test,reference_LSTM,"LSTM [F2, hidden=32]",133,2.3925,1.8036,0.5889,0.0916,1.149,-32.6504,-63.7043,-5.0778,0.0286,3.6676,0.0004,True
+1,validation,reference_Ensemble,Ensemble [members=RLP;rule=inverse_MAE;setup=reference],104,2.9335,2.8256,0.1079,-0.1144,0.3109,-3.8181,-11.0017,4.0486,0.3356,1.1049,0.2718,False
+1,test,reference_Ensemble,Ensemble [members=RLP;rule=inverse_MAE;setup=reference],133,1.8326,1.8036,0.029,-0.12,0.163,-1.608,-9.0364,6.6507,0.6822,0.4444,0.6575,False
+2,validation,selected,Ensemble [members=all6;rule=top3;setup=tuned],104,3.269,3.6759,-0.4068,-0.8159,-0.1163,11.0679,3.1639,22.1963,0.0284,-2.3761,0.0193,True
+2,test,selected,Ensemble [members=all6;rule=top3;setup=tuned],133,2.7038,2.5716,0.1322,-0.1727,0.4453,-5.1392,-17.316,6.7174,0.3926,0.8894,0.3754,False
+2,validation,best_ARIMA,ARIMA,104,3.5048,3.6759,-0.1711,-0.4991,0.162,4.6549,-4.4076,13.577,0.31,-0.7626,0.4475,False
+2,test,best_ARIMA,ARIMA,133,3.0279,2.5716,0.4563,0.1191,0.8037,-17.7423,-31.2536,-4.6318,0.009,2.1773,0.0312,True
+2,validation,best_ElasticNet,"ElasticNet [F1, target=delta;weighted=1]",104,3.5684,3.6759,-0.1075,-0.4672,0.1775,2.9244,-4.8296,12.7109,0.5306,-0.6465,0.5194,False
+2,test,best_ElasticNet,"ElasticNet [F1, target=delta;weighted=1]",133,2.8058,2.5716,0.2342,-0.2303,0.7392,-9.106,-28.7431,8.9573,0.3378,1.0445,0.2981,False
+2,validation,best_Ensemble,Ensemble [members=all6;rule=top3;setup=tuned],104,3.269,3.6759,-0.4068,-0.8169,-0.1204,11.0679,3.2746,22.2238,0.0268,-2.3761,0.0193,True
+2,test,best_Ensemble,Ensemble [members=all6;rule=top3;setup=tuned],133,2.7038,2.5716,0.1322,-0.1697,0.4537,-5.1392,-17.6431,6.5978,0.3866,0.8894,0.3754,False
+2,validation,best_HistGBM,"HistGBM [F1, target=delta;weighted=1]",104,3.6078,3.6759,-0.0681,-0.6169,0.4912,1.853,-13.3634,16.7835,0.8118,-0.2256,0.8219,False
+2,test,best_HistGBM,"HistGBM [F1, target=delta;weighted=1]",133,2.7427,2.5716,0.171,-0.2816,0.6091,-6.6509,-23.6852,10.9501,0.4366,0.8209,0.4132,False
+2,validation,best_LSTM,"LSTM [F2, hidden=16]",104,5.6856,3.6759,2.0097,1.0651,3.1706,-54.6724,-86.2542,-28.9743,0.0,3.5891,0.0005,True
+2,test,best_LSTM,"LSTM [F2, hidden=16]",133,3.5071,2.5716,0.9354,0.2775,1.7003,-36.3751,-66.1156,-10.7908,0.0122,2.4235,0.0167,True
+2,validation,best_LightGBM,"LightGBM [F1, target=delta;weighted=1]",104,3.4242,3.6759,-0.2517,-0.895,0.2733,6.8476,-7.4357,24.3471,0.3946,-0.8609,0.3913,False
+2,test,best_LightGBM,"LightGBM [F1, target=delta;weighted=1]",133,2.6783,2.5716,0.1066,-0.3095,0.5256,-4.1469,-20.4386,12.0363,0.6252,0.5205,0.6036,False
+2,validation,best_RandomForest,"RandomForest [F1, target=delta;weighted=1]",104,3.3564,3.6759,-0.3195,-0.8771,0.1365,8.6906,-3.7142,23.8611,0.2144,-1.2908,0.1997,False
+2,test,best_RandomForest,"RandomForest [F1, target=delta;weighted=1]",133,2.5928,2.5716,0.0212,-0.3951,0.4426,-0.8232,-17.2101,15.3624,0.9172,0.1077,0.9144,False
+2,validation,best_Ridge,"Ridge [F1, target=delta;weighted=1]",104,3.5775,3.6759,-0.0984,-0.4746,0.1922,2.6775,-5.2294,12.9119,0.5842,-0.5769,0.5653,False
+2,test,best_Ridge,"Ridge [F1, target=delta;weighted=1]",133,2.8299,2.5716,0.2582,-0.2333,0.7603,-10.0415,-29.5634,9.0719,0.3068,1.1182,0.2655,False
+2,validation,best_SARIMAX,SARIMAX,104,3.2879,3.6759,-0.388,-0.6938,-0.1304,10.5562,3.5468,18.8744,0.007,-2.3012,0.0234,True
+2,test,best_SARIMAX,SARIMAX,133,2.8797,2.5716,0.3081,-0.1134,0.7657,-11.9788,-29.7754,4.4078,0.1692,1.2013,0.2318,False
+2,validation,reference_Ridge,"Ridge [F2, target=level;weighted=0]",104,3.9427,3.6759,0.2668,-0.296,0.7301,-7.2583,-19.8605,8.052,0.3306,0.9523,0.3432,False
+2,test,reference_Ridge,"Ridge [F2, target=level;weighted=0]",133,2.6611,2.5716,0.0895,-0.2915,0.461,-3.4804,-17.927,11.3357,0.6246,0.4074,0.6844,False
+2,validation,reference_ElasticNet,"ElasticNet [F2, target=level;weighted=0]",104,3.9297,3.6759,0.2538,-0.3278,0.7192,-6.9051,-19.564,8.9176,0.3556,0.9078,0.3661,False
+2,test,reference_ElasticNet,"ElasticNet [F2, target=level;weighted=0]",133,2.6723,2.5716,0.1007,-0.264,0.4782,-3.9142,-18.5951,10.2665,0.5834,0.4593,0.6468,False
+2,validation,reference_LightGBM,"LightGBM [F2, target=level;weighted=0]",104,3.9717,3.6759,0.2958,-0.2437,0.7813,-8.0483,-21.2541,6.6306,0.2692,1.1206,0.2651,False
+2,test,reference_LightGBM,"LightGBM [F2, target=level;weighted=0]",133,2.8607,2.5716,0.2891,-0.1028,0.7274,-11.2412,-28.2865,3.998,0.1688,1.239,0.2175,False
+2,validation,reference_RandomForest,"RandomForest [F2, target=level;weighted=0]",104,4.084,3.6759,0.4081,-0.1158,0.8025,-11.1015,-21.8304,3.1496,0.1004,1.7762,0.0787,False
+2,test,reference_RandomForest,"RandomForest [F2, target=level;weighted=0]",133,2.9375,2.5716,0.3659,0.0563,0.7611,-14.2282,-29.5975,-2.1884,0.0458,1.6961,0.0922,True
+2,validation,reference_HistGBM,"HistGBM [F2, target=level;weighted=0]",104,4.0877,3.6759,0.4119,-0.2294,0.9951,-11.2042,-27.071,6.2402,0.197,1.3684,0.1742,False
+2,test,reference_HistGBM,"HistGBM [F2, target=level;weighted=0]",133,2.9228,2.5716,0.3511,-0.0326,0.7502,-13.6536,-29.1707,1.2676,0.076,1.5469,0.1243,False
+2,validation,reference_ARIMA,ARIMA,104,3.5048,3.6759,-0.1711,-0.5038,0.1789,4.6549,-4.8655,13.7052,0.3162,-0.7626,0.4475,False
+2,test,reference_ARIMA,ARIMA,133,3.0279,2.5716,0.4563,0.1164,0.7921,-17.7423,-30.8022,-4.5276,0.0092,2.1773,0.0312,True
+2,validation,reference_SARIMAX,SARIMAX,104,3.2879,3.6759,-0.388,-0.686,-0.1227,10.5562,3.3378,18.6614,0.0068,-2.3012,0.0234,True
+2,test,reference_SARIMAX,SARIMAX,133,2.8797,2.5716,0.3081,-0.0959,0.7672,-11.9788,-29.8316,3.7289,0.1654,1.2013,0.2318,False
+2,validation,reference_LSTM,"LSTM [F2, hidden=32]",104,6.1535,3.6759,2.4777,1.3282,3.2472,-67.4027,-88.3368,-36.134,0.0,4.3522,0.0,True
+2,test,reference_LSTM,"LSTM [F2, hidden=32]",133,3.2251,2.5716,0.6534,-0.1238,1.3227,-25.409,-51.4354,4.8142,0.0812,1.8677,0.064,False
+2,validation,reference_Ensemble,Ensemble [members=RLP;rule=inverse_MAE;setup=reference],104,3.6731,3.6759,-0.0028,-0.3503,0.2869,0.0754,-7.8057,9.5288,0.987,-0.0178,0.9858,False
+2,test,reference_Ensemble,Ensemble [members=RLP;rule=inverse_MAE;setup=reference],133,2.5535,2.5716,-0.0182,-0.2482,0.2078,0.7061,-8.0796,9.6505,0.8712,-0.1316,0.8955,False
+4,validation,selected,SARIMAX,104,4.218,5.3622,-1.1442,-1.9658,-0.3684,21.3387,6.8695,36.6599,0.0038,-2.6988,0.0081,True
+4,test,selected,SARIMAX,133,4.4065,4.2545,0.152,-0.8808,1.1718,-3.5725,-27.5433,20.7031,0.7798,0.2564,0.798,False
+4,validation,best_ARIMA,ARIMA,104,4.7299,5.3622,-0.6323,-1.5179,0.1967,11.7913,-3.6682,28.3069,0.1308,-1.2171,0.2263,False
+4,test,best_ARIMA,ARIMA,133,4.8001,4.2545,0.5456,-0.4641,1.4003,-12.8236,-32.914,10.9093,0.2598,1.0183,0.3104,False
+4,validation,best_ElasticNet,"ElasticNet [F1, target=delta;weighted=1]",104,4.9224,5.3622,-0.4398,-1.3069,0.2039,8.2019,-3.8033,24.372,0.2758,-0.988,0.3255,False
+4,test,best_ElasticNet,"ElasticNet [F1, target=delta;weighted=1]",133,4.6889,4.2545,0.4344,-0.8653,1.5374,-10.2098,-36.1351,20.3396,0.4886,0.6561,0.5129,False
+4,validation,best_Ensemble,Ensemble [members=all6;rule=top3;setup=tuned],104,4.3888,5.3622,-0.9733,-1.7847,-0.3537,18.1521,6.5954,33.2836,0.0098,-2.4387,0.0164,True
+4,test,best_Ensemble,Ensemble [members=all6;rule=top3;setup=tuned],133,4.3456,4.2545,0.0911,-0.9052,0.9755,-2.1409,-22.929,21.2759,0.846,0.1819,0.8559,False
+4,validation,best_HistGBM,"HistGBM [F1, target=delta;weighted=1]",104,4.5597,5.3622,-0.8025,-1.6633,-0.0292,14.966,0.5437,31.0198,0.0546,-1.7902,0.0764,True
+4,test,best_HistGBM,"HistGBM [F1, target=delta;weighted=1]",133,4.4175,4.2545,0.163,-1.0116,1.4608,-3.8303,-34.3352,23.7768,0.8032,0.2489,0.8038,False
+4,validation,best_LSTM,"LSTM [F2, hidden=16]",104,7.0031,5.3622,1.6409,0.248,3.2143,-30.6011,-59.9442,-4.6248,0.032,1.725,0.0875,True
+4,test,best_LSTM,"LSTM [F2, hidden=16]",133,4.6773,4.2545,0.4228,-0.9296,1.4811,-9.9387,-34.813,21.8492,0.4982,0.6098,0.5431,False
+4,validation,best_LightGBM,"LightGBM [F1, target=delta;weighted=1]",104,4.6174,5.3622,-0.7448,-1.6631,0.026,13.8895,-0.4845,31.0157,0.0864,-1.6061,0.1113,False
+4,test,best_LightGBM,"LightGBM [F1, target=delta;weighted=1]",133,4.1582,4.2545,-0.0963,-1.2851,1.0477,2.2629,-24.6249,30.2049,0.862,-0.1537,0.8781,False
+4,validation,best_RandomForest,"RandomForest [F1, target=delta;weighted=0]",104,4.2619,5.3622,-1.1003,-1.9423,-0.4193,20.5201,7.8202,36.2226,0.0038,-2.5943,0.0109,True
+4,test,best_RandomForest,"RandomForest [F1, target=delta;weighted=0]",133,4.2569,4.2545,0.0024,-1.0578,1.0328,-0.057,-24.2766,24.8619,0.9974,0.0043,0.9966,False
+4,validation,best_Ridge,"Ridge [F1, target=delta;weighted=1]",104,4.9184,5.3622,-0.4438,-1.3353,0.221,8.2767,-4.1218,24.9025,0.279,-0.9885,0.3252,False
+4,test,best_Ridge,"Ridge [F1, target=delta;weighted=1]",133,4.7025,4.2545,0.448,-0.8805,1.5353,-10.5299,-36.0854,20.6959,0.4776,0.6694,0.5044,False
+4,validation,best_SARIMAX,SARIMAX,104,4.218,5.3622,-1.1442,-1.9555,-0.3659,21.3387,6.8237,36.4687,0.002,-2.6988,0.0081,True
+4,test,best_SARIMAX,SARIMAX,133,4.4065,4.2545,0.152,-0.9306,1.1876,-3.5725,-27.9147,21.8723,0.7854,0.2564,0.798,False
+4,validation,reference_Ridge,"Ridge [F2, target=level;weighted=0]",104,5.4453,5.3622,0.0831,-1.0094,0.994,-1.5495,-18.5373,18.8236,0.8784,0.1362,0.8919,False
+4,test,reference_Ridge,"Ridge [F2, target=level;weighted=0]",133,3.8873,4.2545,-0.3672,-1.3271,0.426,8.6304,-10.0132,31.1936,0.4034,-0.716,0.4752,False
+4,validation,reference_ElasticNet,"ElasticNet [F2, target=level;weighted=0]",104,5.4056,5.3622,0.0434,-1.0125,0.9487,-0.8092,-17.6928,18.8816,0.9346,0.0715,0.9432,False
+4,test,reference_ElasticNet,"ElasticNet [F2, target=level;weighted=0]",133,3.9033,4.2545,-0.3512,-1.3124,0.4166,8.2538,-9.792,30.8471,0.4228,-0.6869,0.4933,False
+4,validation,reference_LightGBM,"LightGBM [F2, target=level;weighted=0]",104,4.9624,5.3622,-0.3998,-1.3666,0.3272,7.4561,-6.1023,25.4863,0.368,-0.8356,0.4053,False
+4,test,reference_LightGBM,"LightGBM [F2, target=level;weighted=0]",133,4.3487,4.2545,0.0942,-1.1346,1.1488,-2.214,-27.002,26.6685,0.874,0.1471,0.8833,False
+4,validation,reference_RandomForest,"RandomForest [F2, target=level;weighted=0]",104,4.9648,5.3622,-0.3974,-1.3958,0.3849,7.4106,-7.1773,26.0304,0.4414,-0.7739,0.4408,False
+4,test,reference_RandomForest,"RandomForest [F2, target=level;weighted=0]",133,4.5184,4.2545,0.2639,-0.8286,1.1642,-6.2026,-27.363,19.4753,0.6114,0.4705,0.6388,False
+4,validation,reference_HistGBM,"HistGBM [F2, target=level;weighted=0]",104,5.2066,5.3622,-0.1556,-1.1392,0.5606,2.902,-10.4538,21.2448,0.725,-0.3159,0.7527,False
+4,test,reference_HistGBM,"HistGBM [F2, target=level;weighted=0]",133,4.5476,4.2545,0.2931,-1.0881,1.4326,-6.8891,-33.6735,25.5759,0.6452,0.4308,0.6673,False
+4,validation,reference_ARIMA,ARIMA,104,4.7299,5.3622,-0.6323,-1.4624,0.1904,11.7913,-3.5508,27.2719,0.1396,-1.2171,0.2263,False
+4,test,reference_ARIMA,ARIMA,133,4.8001,4.2545,0.5456,-0.4837,1.4123,-12.8236,-33.1964,11.368,0.2608,1.0183,0.3104,False
+4,validation,reference_SARIMAX,SARIMAX,104,4.218,5.3622,-1.1442,-1.9713,-0.3603,21.3387,6.7188,36.764,0.006,-2.6988,0.0081,True
+4,test,reference_SARIMAX,SARIMAX,133,4.4065,4.2545,0.152,-0.9101,1.1981,-3.5725,-28.1611,21.3905,0.781,0.2564,0.798,False
+4,validation,reference_LSTM,"LSTM [F2, hidden=32]",104,7.1151,5.3622,1.753,0.2197,2.9857,-32.6912,-55.6812,-4.0967,0.0144,2.1009,0.0381,True
+4,test,reference_LSTM,"LSTM [F2, hidden=32]",133,4.4068,4.2545,0.1523,-1.1392,1.0962,-3.5787,-25.7659,26.777,0.7904,0.2281,0.8199,False
+4,validation,reference_Ensemble,Ensemble [members=RLP;rule=inverse_MAE;setup=reference],104,4.9663,5.3622,-0.3959,-1.0007,0.1141,7.3832,-2.1271,18.6625,0.1946,-1.1902,0.2367,False
+4,test,reference_Ensemble,Ensemble [members=RLP;rule=inverse_MAE;setup=reference],133,3.9479,4.2545,-0.3066,-1.0121,0.2443,7.2055,-5.7426,23.7883,0.322,-0.8591,0.3918,False

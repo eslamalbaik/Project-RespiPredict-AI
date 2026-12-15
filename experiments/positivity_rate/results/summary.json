@@ -1,0 +1,931 @@
+{
+  "split": {
+    "train": "target < 2022-01-03",
+    "validation": "2022-01-03 .. 2023-12-31",
+    "test": ">= 2024-01-01 .. 2026-07-13"
+  },
+  "bootstrap_selected_test": [
+    {
+      "h": 1,
+      "config": "RandomForest [F3, target=delta;weighted=1]",
+      "MAE_model_pp": 1.6524,
+      "MAE_persistence_pp": 1.8036,
+      "skill_pct": 8.3841,
+      "diff_CI95_low": -0.3633,
+      "diff_CI95_high": 0.0123,
+      "p_bootstrap": 0.126,
+      "p_DM": 0.0632
+    },
+    {
+      "h": 2,
+      "config": "Ensemble [members=all6;rule=top3;setup=tuned]",
+      "MAE_model_pp": 2.7038,
+      "MAE_persistence_pp": 2.5716,
+      "skill_pct": -5.1392,
+      "diff_CI95_low": -0.1727,
+      "diff_CI95_high": 0.4453,
+      "p_bootstrap": 0.3926,
+      "p_DM": 0.3754
+    },
+    {
+      "h": 4,
+      "config": "SARIMAX",
+      "MAE_model_pp": 4.4065,
+      "MAE_persistence_pp": 4.2545,
+      "skill_pct": -3.5725,
+      "diff_CI95_low": -0.8808,
+      "diff_CI95_high": 1.1718,
+      "p_bootstrap": 0.7798,
+      "p_DM": 0.798
+    }
+  ],
+  "peaks_selected": [
+    {
+      "h": "1",
+      "model": "selected: RandomForest [F3, target=delta;weighted=1]",
+      "season": "2021/22",
+      "period": "validation",
+      "actual_peak_week": "2022-05-23",
+      "actual_peak_pp": "22.727",
+      "pred_peak_week": "2022-05-30",
+      "pred_peak_pp": "21.341",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-1.387",
+      "error_at_actual_peak_week_pp": "-10.693"
+    },
+    {
+      "h": "1",
+      "model": "selected: RandomForest [F3, target=delta;weighted=1]",
+      "season": "2022/23",
+      "period": "validation",
+      "actual_peak_week": "2022-10-31",
+      "actual_peak_pp": "25.744",
+      "pred_peak_week": "2022-11-07",
+      "pred_peak_pp": "25.668",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-0.076",
+      "error_at_actual_peak_week_pp": "-2.412"
+    },
+    {
+      "h": "1",
+      "model": "selected: RandomForest [F3, target=delta;weighted=1]",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-10-30",
+      "pred_peak_pp": "32.615",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-0.799",
+      "error_at_actual_peak_week_pp": "-2.296"
+    },
+    {
+      "h": "1",
+      "model": "selected: RandomForest [F3, target=delta;weighted=1]",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-03",
+      "pred_peak_pp": "27.492",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-3.682",
+      "error_at_actual_peak_week_pp": "-9.356"
+    },
+    {
+      "h": "1",
+      "model": "selected: RandomForest [F3, target=delta;weighted=1]",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-03",
+      "pred_peak_pp": "36.309",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-0.46",
+      "error_at_actual_peak_week_pp": "-5.155"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2021/22",
+      "period": "validation",
+      "actual_peak_week": "2022-05-23",
+      "actual_peak_pp": "22.727",
+      "pred_peak_week": "2022-05-30",
+      "pred_peak_pp": "22.727",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-9.492"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2022/23",
+      "period": "validation",
+      "actual_peak_week": "2022-10-31",
+      "actual_peak_pp": "25.744",
+      "pred_peak_week": "2022-11-07",
+      "pred_peak_pp": "25.744",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-1.927"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-10-30",
+      "pred_peak_pp": "33.415",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-2.337"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-03",
+      "pred_peak_pp": "31.174",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-7.552"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-03",
+      "pred_peak_pp": "36.768",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-4.67"
+    },
+    {
+      "h": "2",
+      "model": "selected: Ensemble [members=all6;rule=top3;setup=tuned]",
+      "season": "2021/22",
+      "period": "validation",
+      "actual_peak_week": "2022-05-23",
+      "actual_peak_pp": "22.727",
+      "pred_peak_week": "2022-06-20",
+      "pred_peak_pp": "20.33",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-2.398",
+      "error_at_actual_peak_week_pp": "-15.506"
+    },
+    {
+      "h": "2",
+      "model": "selected: Ensemble [members=all6;rule=top3;setup=tuned]",
+      "season": "2022/23",
+      "period": "validation",
+      "actual_peak_week": "2022-10-31",
+      "actual_peak_pp": "25.744",
+      "pred_peak_week": "2022-11-07",
+      "pred_peak_pp": "26.15",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.405",
+      "error_at_actual_peak_week_pp": "-1.849"
+    },
+    {
+      "h": "2",
+      "model": "selected: Ensemble [members=all6;rule=top3;setup=tuned]",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-06",
+      "pred_peak_pp": "30.487",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "-2.927",
+      "error_at_actual_peak_week_pp": "-7.713"
+    },
+    {
+      "h": "2",
+      "model": "selected: Ensemble [members=all6;rule=top3;setup=tuned]",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-10",
+      "pred_peak_pp": "25.697",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "-5.477",
+      "error_at_actual_peak_week_pp": "-9.934"
+    },
+    {
+      "h": "2",
+      "model": "selected: Ensemble [members=all6;rule=top3;setup=tuned]",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-17",
+      "pred_peak_pp": "33.65",
+      "peak_timing_error_weeks": "3",
+      "peak_magnitude_error_pp": "-3.118",
+      "error_at_actual_peak_week_pp": "-7.1"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2021/22",
+      "period": "validation",
+      "actual_peak_week": "2022-05-23",
+      "actual_peak_pp": "22.727",
+      "pred_peak_week": "2022-06-06",
+      "pred_peak_pp": "22.727",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-15.751"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2022/23",
+      "period": "validation",
+      "actual_peak_week": "2022-10-31",
+      "actual_peak_pp": "25.744",
+      "pred_peak_week": "2022-11-14",
+      "pred_peak_pp": "25.744",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-5.546"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-06",
+      "pred_peak_pp": "33.415",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-5.317"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-10",
+      "pred_peak_pp": "31.174",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-8.554"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-10",
+      "pred_peak_pp": "36.768",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-8.226"
+    },
+    {
+      "h": "4",
+      "model": "selected: SARIMAX",
+      "season": "2021/22",
+      "period": "validation",
+      "actual_peak_week": "2022-05-23",
+      "actual_peak_pp": "22.727",
+      "pred_peak_week": "2022-06-20",
+      "pred_peak_pp": "15.128",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-7.599",
+      "error_at_actual_peak_week_pp": "-15.657"
+    },
+    {
+      "h": "4",
+      "model": "selected: SARIMAX",
+      "season": "2022/23",
+      "period": "validation",
+      "actual_peak_week": "2022-10-31",
+      "actual_peak_pp": "25.744",
+      "pred_peak_week": "2022-11-28",
+      "pred_peak_pp": "21.492",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-4.252",
+      "error_at_actual_peak_week_pp": "-9.054"
+    },
+    {
+      "h": "4",
+      "model": "selected: SARIMAX",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-20",
+      "pred_peak_pp": "25.883",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-7.531",
+      "error_at_actual_peak_week_pp": "-15.183"
+    },
+    {
+      "h": "4",
+      "model": "selected: SARIMAX",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-24",
+      "pred_peak_pp": "19.325",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-11.849",
+      "error_at_actual_peak_week_pp": "-21.397"
+    },
+    {
+      "h": "4",
+      "model": "selected: SARIMAX",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-24",
+      "pred_peak_pp": "27.544",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-9.224",
+      "error_at_actual_peak_week_pp": "-20.731"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2021/22",
+      "period": "validation",
+      "actual_peak_week": "2022-05-23",
+      "actual_peak_pp": "22.727",
+      "pred_peak_week": "2022-06-20",
+      "pred_peak_pp": "22.727",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-18.727"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2022/23",
+      "period": "validation",
+      "actual_peak_week": "2022-10-31",
+      "actual_peak_pp": "25.744",
+      "pred_peak_week": "2022-11-28",
+      "pred_peak_pp": "25.744",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-12.069"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-20",
+      "pred_peak_pp": "33.415",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-17.004"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-24",
+      "pred_peak_pp": "31.174",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-16.977"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-24",
+      "pred_peak_pp": "36.768",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-24.07"
+    }
+  ],
+  "conformal_selected": [
+    {
+      "h": 1,
+      "which": "selected",
+      "model": "RandomForest [F3, target=delta;weighted=1]",
+      "method": "absolute",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.8,
+      "coverage": 0.88,
+      "coverage_top25pct_weeks": 0.706,
+      "coverage_other_weeks": 0.939,
+      "mean_width_pp": 5.739,
+      "n": 133
+    },
+    {
+      "h": 1,
+      "which": "selected",
+      "model": "RandomForest [F3, target=delta;weighted=1]",
+      "method": "level-scaled",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.8,
+      "coverage": 0.729,
+      "coverage_top25pct_weeks": 0.824,
+      "coverage_other_weeks": 0.697,
+      "mean_width_pp": 5.599,
+      "n": 133
+    },
+    {
+      "h": 1,
+      "which": "selected",
+      "model": "RandomForest [F3, target=delta;weighted=1]",
+      "method": "absolute",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.95,
+      "coverage": 0.955,
+      "coverage_top25pct_weeks": 0.882,
+      "coverage_other_weeks": 0.98,
+      "mean_width_pp": 10.747,
+      "n": 133
+    },
+    {
+      "h": 1,
+      "which": "selected",
+      "model": "RandomForest [F3, target=delta;weighted=1]",
+      "method": "level-scaled",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.95,
+      "coverage": 0.955,
+      "coverage_top25pct_weeks": 1.0,
+      "coverage_other_weeks": 0.939,
+      "mean_width_pp": 9.909,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "which": "selected",
+      "model": "Ensemble [members=all6;rule=top3;setup=tuned]",
+      "method": "absolute",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.8,
+      "coverage": 0.805,
+      "coverage_top25pct_weeks": 0.412,
+      "coverage_other_weeks": 0.939,
+      "mean_width_pp": 7.958,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "which": "selected",
+      "model": "Ensemble [members=all6;rule=top3;setup=tuned]",
+      "method": "level-scaled",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.8,
+      "coverage": 0.722,
+      "coverage_top25pct_weeks": 0.765,
+      "coverage_other_weeks": 0.707,
+      "mean_width_pp": 8.573,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "which": "selected",
+      "model": "Ensemble [members=all6;rule=top3;setup=tuned]",
+      "method": "absolute",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.95,
+      "coverage": 0.94,
+      "coverage_top25pct_weeks": 0.794,
+      "coverage_other_weeks": 0.99,
+      "mean_width_pp": 15.871,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "which": "selected",
+      "model": "Ensemble [members=all6;rule=top3;setup=tuned]",
+      "method": "level-scaled",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.95,
+      "coverage": 0.902,
+      "coverage_top25pct_weeks": 0.912,
+      "coverage_other_weeks": 0.899,
+      "mean_width_pp": 14.377,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "which": "selected",
+      "model": "SARIMAX",
+      "method": "absolute",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.8,
+      "coverage": 0.789,
+      "coverage_top25pct_weeks": 0.5,
+      "coverage_other_weeks": 0.889,
+      "mean_width_pp": 11.557,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "which": "selected",
+      "model": "SARIMAX",
+      "method": "level-scaled",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.8,
+      "coverage": 0.662,
+      "coverage_top25pct_weeks": 0.706,
+      "coverage_other_weeks": 0.646,
+      "mean_width_pp": 13.113,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "which": "selected",
+      "model": "SARIMAX",
+      "method": "absolute",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.95,
+      "coverage": 0.925,
+      "coverage_top25pct_weeks": 0.706,
+      "coverage_other_weeks": 1.0,
+      "mean_width_pp": 20.647,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "which": "selected",
+      "model": "SARIMAX",
+      "method": "level-scaled",
+      "calibration": "rolling (last 104 realised)",
+      "nominal": 0.95,
+      "coverage": 0.91,
+      "coverage_top25pct_weeks": 0.912,
+      "coverage_other_weeks": 0.909,
+      "mean_width_pp": 24.881,
+      "n": 133
+    }
+  ],
+  "grouped_importance": [
+    {
+      "h": 1,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 0.2063,
+      "sd_pp": 0.0604
+    },
+    {
+      "h": 1,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "A/B composition",
+      "MAE_increase_pp": -0.0236,
+      "sd_pp": 0.0153
+    },
+    {
+      "h": 1,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0062,
+      "sd_pp": 0.006
+    },
+    {
+      "h": 1,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "weather",
+      "MAE_increase_pp": 0.065,
+      "sd_pp": 0.0323
+    },
+    {
+      "h": 1,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.1552,
+      "sd_pp": 0.0504
+    },
+    {
+      "h": 1,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 1,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 0.2321,
+      "sd_pp": 0.0606
+    },
+    {
+      "h": 1,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "A/B composition",
+      "MAE_increase_pp": 0.0086,
+      "sd_pp": 0.0083
+    },
+    {
+      "h": 1,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0043,
+      "sd_pp": 0.0063
+    },
+    {
+      "h": 1,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "weather",
+      "MAE_increase_pp": 0.0514,
+      "sd_pp": 0.0322
+    },
+    {
+      "h": 1,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.1891,
+      "sd_pp": 0.0488
+    },
+    {
+      "h": 1,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 2,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 0.4569,
+      "sd_pp": 0.1156
+    },
+    {
+      "h": 2,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "A/B composition",
+      "MAE_increase_pp": -0.0243,
+      "sd_pp": 0.0132
+    },
+    {
+      "h": 2,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0073,
+      "sd_pp": 0.0078
+    },
+    {
+      "h": 2,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "weather",
+      "MAE_increase_pp": 0.0897,
+      "sd_pp": 0.0655
+    },
+    {
+      "h": 2,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.3853,
+      "sd_pp": 0.0925
+    },
+    {
+      "h": 2,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=delta;weighted=1)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 2,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 0.3258,
+      "sd_pp": 0.1066
+    },
+    {
+      "h": 2,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "A/B composition",
+      "MAE_increase_pp": -0.0006,
+      "sd_pp": 0.0104
+    },
+    {
+      "h": 2,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "testing volume",
+      "MAE_increase_pp": 0.0566,
+      "sd_pp": 0.0234
+    },
+    {
+      "h": 2,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "weather",
+      "MAE_increase_pp": 0.007,
+      "sd_pp": 0.039
+    },
+    {
+      "h": 2,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.3552,
+      "sd_pp": 0.1129
+    },
+    {
+      "h": 2,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 4,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=level;weighted=1)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 1.2639,
+      "sd_pp": 0.257
+    },
+    {
+      "h": 4,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=level;weighted=1)",
+      "group": "A/B composition",
+      "MAE_increase_pp": 0.008,
+      "sd_pp": 0.0051
+    },
+    {
+      "h": 4,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=level;weighted=1)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0203,
+      "sd_pp": 0.0134
+    },
+    {
+      "h": 4,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=level;weighted=1)",
+      "group": "weather",
+      "MAE_increase_pp": 0.0574,
+      "sd_pp": 0.0645
+    },
+    {
+      "h": 4,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=level;weighted=1)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.6684,
+      "sd_pp": 0.1088
+    },
+    {
+      "h": 4,
+      "model": "Ridge",
+      "config": "Ridge (F3, target=level;weighted=1)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 4,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 1.1354,
+      "sd_pp": 0.1645
+    },
+    {
+      "h": 4,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "A/B composition",
+      "MAE_increase_pp": -0.0147,
+      "sd_pp": 0.0145
+    },
+    {
+      "h": 4,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "testing volume",
+      "MAE_increase_pp": 0.1606,
+      "sd_pp": 0.0666
+    },
+    {
+      "h": 4,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "weather",
+      "MAE_increase_pp": -0.0782,
+      "sd_pp": 0.0489
+    },
+    {
+      "h": 4,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.6104,
+      "sd_pp": 0.1364
+    },
+    {
+      "h": 4,
+      "model": "RandomForest",
+      "config": "RandomForest (F3, target=delta;weighted=1)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    }
+  ],
+  "weather_anomaly_by_source": {
+    "noaa": {
+      "temp_anom_mean": 0.038,
+      "temp_anom_std": 1.299,
+      "hum_anom_mean": 0.125,
+      "hum_anom_std": 5.573
+    },
+    "open-meteo": {
+      "temp_anom_mean": 0.124,
+      "temp_anom_std": 0.988,
+      "hum_anom_mean": -0.036,
+      "hum_anom_std": 5.747
+    }
+  },
+  "reporting_delay": {
+    "last_week_in_data": "2026-07-13",
+    "last8_specimens": [
+      572,
+      658,
+      591,
+      609,
+      631,
+      684,
+      826,
+      746
+    ],
+    "same_weeks_previous_year": [
+      576,
+      357,
+      349,
+      563,
+      556,
+      593,
+      695,
+      758
+    ],
+    "median_specimens_2025": 769.0,
+    "note": "Snapshot of FluNet downloaded once; values are as finally reported (no vintages). A drop in the last weeks relative to the same weeks a year before would indicate incomplete, still-backfilling reports.",
+    "last8_ratio_to_previous_year": [
+      0.99,
+      1.84,
+      1.69,
+      1.08,
+      1.13,
+      1.15,
+      1.19,
+      0.98
+    ]
+  }
+}

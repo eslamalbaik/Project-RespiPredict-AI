@@ -1,0 +1,156 @@
+h,model,feature,importance,kind
+1,"Ridge (F3, target=delta;weighted=1)",pos_lag0,-0.00714,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",pos_lag1,-0.00459,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",pos_lag2,0.00977,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",pos_lag3,-0.00673,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",pos_roll4,-0.00503,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",pos_diff1,-0.00474,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",obs_missing,0.0,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",covid,-0.00671,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",share_A_lag0,0.00698,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",share_A_roll4,-0.00713,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",log_tests_lag0,-0.00183,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",tests_growth,-0.00089,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",temp_anom,-0.00223,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",hum_anom,-0.00297,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",temp_anom_roll4,0.00068,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",hum_anom_roll4,-0.00099,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",woy_sin,-0.00648,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",woy_cos,0.00355,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_lag1,0.00179,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_lag2,-0.00791,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_lag3,0.00132,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_roll4,0.0009,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_diff1,0.00179,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_share_A_lag0,-0.00314,standardised coefficient
+1,"Ridge (F3, target=delta;weighted=1)",missingindicator_share_A_roll4,0.00233,standardised coefficient
+1,"RandomForest (F3, target=delta;weighted=1)",pos_lag0,0.46868,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",pos_lag1,0.07822,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",pos_lag2,0.03575,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",pos_lag3,0.05015,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",pos_roll4,0.2625,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",pos_diff1,0.18356,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",obs_missing,0.0,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",covid,0.00574,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",share_A_lag0,0.06597,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",share_A_roll4,0.0348,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",log_tests_lag0,0.09216,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",tests_growth,0.05755,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",temp_anom,0.07696,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",hum_anom,0.06643,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",temp_anom_roll4,0.06803,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",hum_anom_roll4,0.18362,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",woy_sin,0.57092,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",woy_cos,0.04666,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag1,0.0,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag2,0.0,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag3,0.0,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_roll4,0.0,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_diff1,0.0,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_share_A_lag0,0.00027,"mean |SHAP| (pp), test rows"
+1,"RandomForest (F3, target=delta;weighted=1)",missingindicator_share_A_roll4,0.00033,"mean |SHAP| (pp), test rows"
+2,"Ridge (F3, target=delta;weighted=1)",pos_lag0,-0.0085,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",pos_lag1,-0.00363,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",pos_lag2,0.00444,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",pos_lag3,-0.01217,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",pos_roll4,-0.00695,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",pos_diff1,-0.00929,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",obs_missing,0.0,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",covid,-0.01226,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",share_A_lag0,0.00572,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",share_A_roll4,-0.00598,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",log_tests_lag0,-0.00368,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",tests_growth,0.00113,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",temp_anom,-0.00988,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",hum_anom,-0.00997,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",temp_anom_roll4,0.00605,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",hum_anom_roll4,0.0034,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",woy_sin,-0.0109,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",woy_cos,0.00717,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_lag1,-0.00318,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_lag2,-0.00391,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_lag3,0.00101,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_roll4,0.00643,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_pos_diff1,-0.00318,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_share_A_lag0,-0.00553,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_share_A_roll4,0.00498,standardised coefficient
+2,"Ridge (F3, target=delta;weighted=1)",missingindicator_tests_growth,0.00077,standardised coefficient
+2,"RandomForest (F3, target=delta;weighted=1)",pos_lag0,0.76899,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",pos_lag1,0.15277,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",pos_lag2,0.05233,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",pos_lag3,0.31768,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",pos_roll4,0.37549,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",pos_diff1,0.17314,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",obs_missing,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",covid,0.00591,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",share_A_lag0,0.06168,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",share_A_roll4,0.06644,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",log_tests_lag0,0.20932,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",tests_growth,0.06359,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",temp_anom,0.12219,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",hum_anom,0.22841,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",temp_anom_roll4,0.10484,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",hum_anom_roll4,0.11755,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",woy_sin,1.16263,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",woy_cos,0.08103,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag1,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag2,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag3,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_roll4,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_diff1,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_share_A_lag0,0.00041,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_share_A_roll4,0.0,"mean |SHAP| (pp), test rows"
+2,"RandomForest (F3, target=delta;weighted=1)",missingindicator_tests_growth,0.0,"mean |SHAP| (pp), test rows"
+4,"Ridge (F3, target=level;weighted=1)",pos_lag0,0.02696,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",pos_lag1,0.02045,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",pos_lag2,-0.00741,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",pos_lag3,-0.00717,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",pos_roll4,0.00848,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",pos_diff1,0.01299,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",obs_missing,-0.00503,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",covid,-0.02268,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",share_A_lag0,-0.00184,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",share_A_roll4,0.00235,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",log_tests_lag0,-0.00657,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",tests_growth,0.00064,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",temp_anom,-0.00953,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",hum_anom,-0.01284,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",temp_anom_roll4,0.01331,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",hum_anom_roll4,0.0099,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",woy_sin,-0.01709,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",woy_cos,0.01292,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_pos_lag0,-0.00503,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_pos_lag1,-0.0002,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_pos_lag2,-0.00034,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_pos_lag3,0.00134,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_pos_roll4,-0.00825,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_pos_diff1,0.0005,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_share_A_lag0,-0.00544,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_share_A_roll4,0.01239,standardised coefficient
+4,"Ridge (F3, target=level;weighted=1)",missingindicator_tests_growth,-0.0056,standardised coefficient
+4,"RandomForest (F3, target=delta;weighted=1)",pos_lag0,1.35025,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",pos_lag1,0.49321,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",pos_lag2,0.35982,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",pos_lag3,0.18402,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",pos_roll4,0.73522,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",pos_diff1,0.22761,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",obs_missing,0.0,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",covid,0.01607,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",share_A_lag0,0.0503,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",share_A_roll4,0.09904,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",log_tests_lag0,0.73949,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",tests_growth,0.02618,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",temp_anom,0.09958,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",hum_anom,0.10803,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",temp_anom_roll4,0.16606,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",hum_anom_roll4,0.25923,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",woy_sin,2.23167,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",woy_cos,0.21493,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag1,0.0,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag2,0.0,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_lag3,0.00077,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_roll4,0.0,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_pos_diff1,0.0,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_share_A_lag0,0.00131,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_share_A_roll4,0.00173,"mean |SHAP| (pp), test rows"
+4,"RandomForest (F3, target=delta;weighted=1)",missingindicator_tests_growth,0.0,"mean |SHAP| (pp), test rows"
