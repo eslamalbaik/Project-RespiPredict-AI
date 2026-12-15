@@ -55,8 +55,15 @@ FEATURE_SETS["F3_+weather"] = FEATURE_SETS["F2_+composition_tests"] + [
 SEASONAL = ["woy_sin", "woy_cos"]  # calendar week of the TARGET week: known in advance
 
 
-def frame_for(F, y, h):
+def frame_for(F, y, h, df=None):
+    """Row t: features of week t, target y(t+h), target_date t+h.
+    anchor   = persistence forecast (y(t), or the 4-week mean if y(t) is missing), known at t
+    n_target = specimens of the target week; used only as a training weight for rows
+               whose target is already observed (never as a feature)."""
     X = F.copy()
+    X["anchor"] = X["pos_lag0"].fillna(X["pos_roll4"])
+    if df is not None:
+        X["n_target"] = df["SPEC_PROCESSED_NB"].shift(-h)
     tdate = X.index + pd.Timedelta(weeks=h)
     woy = pd.Index(tdate).isocalendar().week.to_numpy()
     X["woy_sin"], X["woy_cos"] = np.sin(2 * np.pi * woy / 52.18), np.cos(2 * np.pi * woy / 52.18)

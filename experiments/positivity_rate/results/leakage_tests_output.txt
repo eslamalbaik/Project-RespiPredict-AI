@@ -1,11 +1,2 @@
-experiments/positivity_rate/test_no_leakage.py::test_features_do_not_see_the_future PASSED
-experiments/positivity_rate/test_no_leakage.py::test_target_week_values_are_not_features PASSED
-experiments/positivity_rate/test_no_leakage.py::test_training_fold_only_holds_observed_targets PASSED
-experiments/positivity_rate/test_no_leakage.py::test_seasonal_features_are_calendar_only PASSED
-experiments/positivity_rate/test_no_leakage.py::test_weather_climatology_precedes_validation_and_test PASSED
-experiments/positivity_rate/test_no_leakage.py::test_scrambling_validation_and_test_weather_leaves_climatology_unchanged PASSED
-experiments/positivity_rate/test_no_leakage.py::test_model_selection_sees_validation_metrics_only PASSED
-experiments/positivity_rate/test_no_leakage.py::test_conformal_interval_uses_only_realised_residuals PASSED
-experiments/positivity_rate/test_no_leakage.py::test_missing_values_are_not_silently_zero PASSED
-experiments/positivity_rate/test_no_leakage.py::test_scalers_and_imputers_are_fitted_inside_the_fold PASSED
-============================== 10 passed in 1.34s ==============================
+.............                                                            [100%]
+13 passed in 2.07s

@@ -19,8 +19,8 @@ from joblib import Parallel, delayed
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import HORIZONS, TEST_START, VAL_START  # noqa: E402
-from features import FEATURE_SETS, build_features, frame_for, load_v2, train_rows  # noqa: E402
-from models import run_config  # noqa: E402
+from features import build_features, frame_for, load_v2, train_rows  # noqa: E402
+from models import run_any  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"
 THRESHOLDS = [1, 5, 10, 20, 30, 50]
@@ -33,21 +33,12 @@ def with_threshold(df, k):
     return d
 
 
-def parse(p):
-    if p == "-" or pd.isna(p):
-        return {}
-    kv = dict(x.split("=") for x in p.split(";"))
-    return {k: (float(v) if "." in v else int(v)) for k, v in kv.items()}
-
-
-def job(df, k, h, r):
+def job(df, k, h, r, sel):
     d = with_threshold(df, k)
     F, y = build_features(d)
-    X = frame_for(F, y, h)
+    X = frame_for(F, y, h, d)
     origins = X.index[(X["target_date"] >= VAL_START) & X["target"].notna()]
-    cols = FEATURE_SETS.get(r["features"])
-    cand = dict(model=r["model"], features=r["features"], cols=cols, excl_covid=bool(r["train_excl_covid"]), params=parse(r["params"]))
-    o = run_config(X, y, h, cand, origins)
+    o = run_any(X, y, h, r, origins, sel)
     o["period"] = (o["target_date"] >= TEST_START).map({True: "test", False: "validation"})
     t0 = X.index[X.target_date < TEST_START].max()
     out = {"min_specimens": k, "h": h, "role": r["role"], "model": r["model"], "features": r["features"],
@@ -63,12 +54,12 @@ if __name__ == "__main__":
     df = load_v2()
     sel = pd.read_csv(OUT / "selection.csv")
     sel["params"] = sel["params"].fillna("-")
-    roles = sel[sel.role.isin(["selected", "best_Ridge|F2_+composition_tests", "best_HistGBM|F2_+composition_tests"])]
+    roles = sel[sel.role.isin(["selected", "best_Ridge", "best_RandomForest", "reference_Ridge"])]
     roles = roles.drop_duplicates(["h", "model", "features", "train_excl_covid", "params"])
     pers = pd.DataFrame([{"h": h, "role": "baseline", "model": "persistence", "features": "baseline",
                           "train_excl_covid": False, "params": "-"} for h in HORIZONS])
     roles = pd.concat([pers, roles])
-    res = Parallel(n_jobs=-1)(delayed(job)(df, k, r.h, r) for k in THRESHOLDS for _, r in roles.iterrows())
+    res = Parallel(n_jobs=-1)(delayed(job)(df, k, r.h, r.to_dict(), sel) for k in THRESHOLDS for _, r in roles.iterrows())
     out = pd.DataFrame(res).round(4).sort_values(["h", "role", "model", "min_specimens"])
     out.to_csv(OUT / "sensitivity_min_specimens.csv", index=False)
     pd.set_option("display.width", 250)

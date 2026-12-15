@@ -1,4 +1,4 @@
-"""Automatic leakage checks for the v2/v3 pipeline. Run from the repo root:
+"""Automatic leakage checks for the final pipeline. Run from the repo root:
     python -m pytest experiments/positivity_rate/test_no_leakage.py -q
 (or plain `python experiments/positivity_rate/test_no_leakage.py`).
 
@@ -75,8 +75,8 @@ def test_weather_climatology_precedes_validation_and_test():
 
 
 def test_scrambling_validation_and_test_weather_leaves_climatology_unchanged():
-    """Replace every weather value from 2023 on with noise: the climatology and
-    every anomaly before 2023 must be bit-identical."""
+    """Replace every weather value from the validation year (2022) on with noise:
+    the climatology and every earlier anomaly must be bit-identical."""
     from weather import add_anomalies
     w = pd.read_csv(ROOT / "Data Set" / "saudi_weather_weekly.csv")
     w0, c0 = add_anomalies(w, CLIM_WINDOW)
@@ -157,6 +157,47 @@ def test_scalers_and_imputers_are_fitted_inside_the_fold():
             assert "tr[" in line or "SARIMAX(hist" in line, line
     src = (HERE / "models.py").read_text()
     assert "self.mu = tr[" in src and "self.sd = tr[" in src   # LSTM normalisation from the fold
+
+
+def test_anchor_and_weights_are_not_future_features():
+    """delta targets add back the anchor (= y(t) or the 4-week mean up to t): it must be
+    known at the origin. n_target (specimens of the target week) is a training weight
+    only and must never be a model input."""
+    F, y = build_features(DF)
+    for h in HORIZONS:
+        X = frame_for(F, y, h, DF)
+        assert "n_target" not in ALL_FEATURES and "anchor" not in ALL_FEATURES
+        pd.testing.assert_series_equal(X["anchor"], X["pos_lag0"].fillna(X["pos_roll4"]), check_names=False)
+    src = (HERE / "models.py").read_text()
+    assert 'tr["n_target"]' in src and 'X["n_target"]' not in src
+
+
+def test_ensemble_weights_use_only_realised_member_errors():
+    """Inverse-MAE / top-3 weights at origin t may only use member forecasts whose
+    target week is <= t."""
+    from models import ensemble_forecast
+    rng = np.random.default_rng(3)
+    idx = pd.date_range("2022-01-03", periods=80, freq="7D")
+    h = 2
+    M = pd.DataFrame({"target_date": idx + pd.Timedelta(weeks=h), "actual": rng.uniform(0, .3, 80),
+                      "a": rng.uniform(0, .3, 80), "b": rng.uniform(0, .3, 80), "c": rng.uniform(0, .3, 80)}, index=idx)
+    for rule in ("inverse_MAE", "top3", "median"):
+        p0 = ensemble_forecast(M, ["a", "b", "c"], rule)
+        for k in (20, 45, 70):
+            t = idx[k]
+            M2 = M.copy()
+            M2.loc[M2.target_date > t, "actual"] = 99.0                # poison unrealised targets
+            M2.loc[M2.index > t, ["a", "b", "c"]] = 0.0                  # and later forecasts
+            assert np.isclose(ensemble_forecast(M2.loc[:t], ["a", "b", "c"], rule)[-1], p0[k])
+
+
+def test_final_test_metrics_only_for_configurations_chosen_on_validation():
+    """metrics_test.csv lists only roles fixed before looking at the test period."""
+    mt = HERE / "results" / "metrics_test.csv"
+    if mt.exists():
+        roles = set(pd.read_csv(mt).role)
+        assert all(r == "baseline" or r == "selected" or r.startswith(("best_", "reference_")) for r in roles)
+        assert not any("|" in r for r in roles)
 
 
 if __name__ == "__main__":

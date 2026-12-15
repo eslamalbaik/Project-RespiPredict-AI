@@ -14,7 +14,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "experiments" / "positivity_rate" / "results"
 DATA = ROOT / "Data Set" / "v2" / "flu_weekly_v2.csv"
-VAL_START, TEST_START = pd.Timestamp("2023-01-01"), pd.Timestamp("2024-01-01")
+VAL_START, TEST_START = pd.Timestamp("2022-01-03"), pd.Timestamp("2024-01-01")
 
 st.set_page_config(page_title="RespiPredict | Influenza forecasting KSA", layout="wide")
 
@@ -35,7 +35,7 @@ last = df["positivity_pct"].dropna()
 
 st.title("RespiPredict: seasonal influenza forecasting for Saudi Arabia")
 st.caption("Weekly influenza test positivity (WHO FluNet, KSA), forecast 1, 2 and 4 weeks ahead with 80% / 95% "
-           "conformal prediction intervals. Models were chosen on the 2023 validation period and evaluated on 2024 onwards.")
+           "conformal prediction intervals. Models were chosen on the 2022-2023 validation period only and evaluated once on 2024 onwards.")
 
 # ------------------------------------------------------------------ KPI row
 c = st.columns(4)
@@ -92,8 +92,9 @@ with tab2:
                                  arrayminus=[r.forecast_pct - r.lo95_pct], color="#c44e52"))
     fig.update_layout(height=460, margin=dict(t=30, b=10), yaxis_title="positivity (%)", legend=dict(orientation="h", y=1.1))
     st.plotly_chart(fig, use_container_width=True)
-    cc = cov[(cov.h == h) & (cov.model != "persistence") & cov.method.str.startswith("rolling")]
-    st.caption("Rolling conformal intervals: width = empirical quantile of the 52 most recent realised absolute errors. "
+    cc = cov[(cov.h == h) & (cov.which == "selected") & (cov.method == "level-scaled") & cov.calibration.str.startswith("rolling")]
+    st.caption("Level-scaled rolling conformal intervals: half-width = empirical quantile of the 104 most recent realised errors, "
+               "each divided by max(positivity at the origin, 2%), times the current level. "
                + " · ".join(f"{int(100 * r.nominal)}% nominal -> {100 * r.coverage:.0f}% observed coverage, mean width {r.mean_width_pp:.1f} pp"
                             for r in cc.itertuples()))
 
@@ -109,7 +110,7 @@ with tab3:
                                         "diff_CI95_high", "p_bootstrap", "p_DM", "significant_5pct"]]
     st.dataframe(b.round(3), use_container_width=True, hide_index=True)
     st.subheader("Feature ablation (test MAE, pp): does weather help?")
-    a = abl[(abl.period == "test")].pivot_table(index=["h", "family"], columns="features", values="MAE_pp").round(3)
+    a = abl[(abl.period == "test") & abl.features.str.startswith("F")].pivot_table(index=["h", "family"], columns="features", values="MAE_pp").round(3)
     st.dataframe(a, use_container_width=True)
 
 # ------------------------------------------------------------------ peaks
