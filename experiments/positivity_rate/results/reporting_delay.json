@@ -1,0 +1,35 @@
+{
+  "last_week_in_data": "2026-07-13",
+  "last8_specimens": [
+    572,
+    658,
+    591,
+    609,
+    631,
+    684,
+    826,
+    746
+  ],
+  "same_weeks_previous_year": [
+    576,
+    357,
+    349,
+    563,
+    556,
+    593,
+    695,
+    758
+  ],
+  "median_specimens_2025": 769.0,
+  "note": "Snapshot of FluNet downloaded once; values are as finally reported (no vintages). A drop in the last weeks relative to the same weeks a year before would indicate incomplete, still-backfilling reports.",
+  "last8_ratio_to_previous_year": [
+    0.99,
+    1.84,
+    1.69,
+    1.08,
+    1.13,
+    1.15,
+    1.19,
+    0.98
+  ]
+}

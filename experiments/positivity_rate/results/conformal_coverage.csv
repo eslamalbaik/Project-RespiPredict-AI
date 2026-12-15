@@ -1,0 +1,25 @@
+h,model,method,nominal,coverage,coverage_top25pct_weeks,coverage_other_weeks,mean_width_pp,n
+1,"ARIMA [target_only, -]",static (calibrated on 2023),0.8,0.902,0.735,0.96,7.893,133
+1,"ARIMA [target_only, -]",rolling (last 52 realised),0.8,0.842,0.588,0.929,6.571,133
+1,"ARIMA [target_only, -]",static (calibrated on 2023),0.95,0.962,0.882,0.99,12.804,133
+1,"ARIMA [target_only, -]",rolling (last 52 realised),0.95,0.97,0.882,1.0,12.947,133
+1,persistence,static (calibrated on 2023),0.8,0.88,0.676,0.949,6.769,133
+1,persistence,rolling (last 52 realised),0.8,0.835,0.559,0.929,6.141,133
+1,persistence,static (calibrated on 2023),0.95,0.977,0.941,0.99,13.377,133
+1,persistence,rolling (last 52 realised),0.95,0.962,0.882,0.99,12.081,133
+2,"ARIMA [target_only, -]",static (calibrated on 2023),0.8,0.85,0.559,0.949,10.084,133
+2,"ARIMA [target_only, -]",rolling (last 52 realised),0.8,0.842,0.529,0.949,9.885,133
+2,"ARIMA [target_only, -]",static (calibrated on 2023),0.95,0.962,0.853,1.0,18.863,133
+2,"ARIMA [target_only, -]",rolling (last 52 realised),0.95,0.932,0.765,0.99,17.613,133
+2,persistence,static (calibrated on 2023),0.8,0.872,0.588,0.97,9.393,133
+2,persistence,rolling (last 52 realised),0.8,0.85,0.471,0.98,9.068,133
+2,persistence,static (calibrated on 2023),0.95,0.977,0.912,1.0,19.485,133
+2,persistence,rolling (last 52 realised),0.95,0.932,0.794,0.98,17.952,133
+4,"ARIMA [target_only, -]",static (calibrated on 2023),0.8,0.797,0.529,0.889,11.355,133
+4,"ARIMA [target_only, -]",rolling (last 52 realised),0.8,0.827,0.529,0.929,13.145,133
+4,"ARIMA [target_only, -]",static (calibrated on 2023),0.95,0.962,0.853,1.0,26.804,133
+4,"ARIMA [target_only, -]",rolling (last 52 realised),0.95,0.902,0.676,0.98,25.042,133
+4,persistence,static (calibrated on 2023),0.8,0.85,0.618,0.929,12.963,133
+4,persistence,rolling (last 52 realised),0.8,0.842,0.529,0.949,13.268,133
+4,persistence,static (calibrated on 2023),0.95,0.932,0.794,0.98,23.878,133
+4,persistence,rolling (last 52 realised),0.95,0.91,0.765,0.96,24.907,133

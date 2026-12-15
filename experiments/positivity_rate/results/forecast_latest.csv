@@ -1,0 +1,4 @@
+origin,h,target_week,model,forecast_pct,last_observed_pct,lo80_pct,hi80_pct,lo95_pct,hi95_pct
+2026-07-13,1,2026-07-20,"ARIMA [target_only, -]",4.12,3.351,1.108,7.132,0.0,13.494
+2026-07-13,2,2026-07-27,"ARIMA [target_only, -]",4.818,3.351,0.0,10.723,0.0,18.976
+2026-07-13,4,2026-08-10,"ARIMA [target_only, -]",5.96,3.351,0.0,15.441,0.0,29.332

@@ -1,0 +1,16 @@
+h,model,best_lag_weeks,corr_lag0,corr_lag1,corr_lag2,corr_lag3,corr_lag4,corr_lag5,corr_lag6
+1,"selected: ARIMA [target_only, -]",1,0.938,1.0,0.93,0.84,0.706,0.545,0.398
+1,persistence,1,0.936,1.0,0.936,0.843,0.714,0.551,0.403
+1,"best Ridge: Ridge [F1_positivity_lags, alpha=0.1]",1,0.935,0.994,0.934,0.856,0.707,0.547,0.396
+1,"best HistGBM: HistGBM [F2_+composition_tests, learning_rate=0.05;max_depth=3]",1,0.928,0.983,0.931,0.846,0.716,0.557,0.409
+1,"best LSTM: LSTM [F2_+composition_tests, hidden=16]",1,0.907,0.959,0.913,0.834,0.716,0.571,0.433
+2,"selected: ARIMA [target_only, -]",2,0.842,0.936,1.0,0.935,0.842,0.712,0.549
+2,persistence,2,0.843,0.936,1.0,0.936,0.843,0.713,0.55
+2,"best Ridge: Ridge [F1_positivity_lags, alpha=0.1]",2,0.849,0.938,0.985,0.936,0.83,0.678,0.515
+2,"best HistGBM: HistGBM [F1_positivity_lags, learning_rate=0.05;max_depth=2]",2,0.828,0.908,0.959,0.907,0.833,0.704,0.542
+2,"best LSTM: LSTM [F2_+composition_tests, hidden=16]",2,0.773,0.856,0.904,0.875,0.801,0.695,0.563
+4,"selected: ARIMA [target_only, -]",4,0.546,0.71,0.84,0.934,0.999,0.934,0.841
+4,persistence,4,0.551,0.713,0.842,0.936,1.0,0.936,0.841
+4,"best Ridge: Ridge [F2_+composition_tests, alpha=100.0]",4,0.596,0.72,0.815,0.888,0.94,0.886,0.817
+4,"best HistGBM: HistGBM [F1_positivity_lags, learning_rate=0.05;max_depth=2]",4,0.58,0.71,0.806,0.871,0.911,0.847,0.766
+4,"best LSTM: LSTM [F2_+composition_tests, hidden=16]",4,0.533,0.645,0.733,0.794,0.818,0.778,0.718

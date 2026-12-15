@@ -31,8 +31,9 @@ Key decisions (each one is checked against the data, the numbers are printed):
 5. Weather comes from two sources with a level shift at 2019-W22 (NOAA stations
    -> Open-Meteo 8 cities). We add week-of-year anomalies computed per source
    so that the source switch does not look like a climate change to the model.
-   The climatology for each source uses only years before TEST_START
-   (config.CLIM_WINDOW), so anomalies carry no information from the test period.
+   The climatology for each source uses only years before VAL_START
+   (config.CLIM_WINDOW), so anomalies carry no information from the
+   validation/calibration period (2023) or the test period (2024+).
 6. INF_ALL_raw keeps the export value untouched (NaN stays NaN) and
    inf_all_zero_inferred marks the zeros derived from the identity, so the
    original and the derived values can always be told apart.
@@ -46,15 +47,16 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import CLIM_WINDOW, MIN_SPECIMENS, TEST_START  # noqa: E402
+from config import CLIM_WINDOW, MIN_SPECIMENS, VAL_START  # noqa: E402
+from weather import add_anomalies  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "Data Set" / "Data Set" / "saudi_influenza_who_2015_2026.csv"
 WEATHER = ROOT / "Data Set" / "saudi_weather_weekly.csv"
 OUT_DIR = ROOT / "Data Set" / "v2"
 START_YEAR = 2017
-# Anomaly climatology must not see the test period (checked below)
-assert all(b < TEST_START.year for _, b in CLIM_WINDOW.values())
+# Anomaly climatology must not see the validation or test periods
+assert all(b < VAL_START.year for _, b in CLIM_WINDOW.values())
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 raw = pd.read_csv(RAW, encoding="utf-8-sig", parse_dates=["ISO_WEEKSTARTDATE"])
@@ -117,13 +119,8 @@ df["log_received"] = np.log1p(df["SPEC_RECEIVED_NB"])
 df["rsv_reported"] = df["RSV"].notna().astype(int)  # RSV blank before 2022 = not under surveillance
 
 # --- Weather + per-source anomalies -------------------------------------------
-w = pd.read_csv(WEATHER)
-for src, (a, b) in CLIM_WINDOW.items():
-    m = w["source"] == src
-    clim = w[m & w["ISO_YEAR"].between(a, b)].groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean()
-    w.loc[m, "temp_anom"] = w.loc[m, "temperature_C"].to_numpy() - clim.reindex(w.loc[m, "ISO_WEEK"])["temperature_C"].to_numpy()
-    w.loc[m, "hum_anom"] = w.loc[m, "humidity_%"].to_numpy() - clim.reindex(w.loc[m, "ISO_WEEK"])["humidity_%"].to_numpy()
-seam = (w[w["source"] == "open-meteo"].query("2019 <= ISO_YEAR <= 2023").groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean()
+w, _ = add_anomalies(pd.read_csv(WEATHER), CLIM_WINDOW)
+seam = (w[w["source"] == "open-meteo"].query("2019 <= ISO_YEAR <= 2022").groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean()
         - w[w["source"] == "noaa"].query("2010 <= ISO_YEAR <= 2018").groupby("ISO_WEEK")[["temperature_C", "humidity_%"]].mean())
 report["weather_source_offset_openmeteo_minus_noaa"] = {k: round(float(v), 2) for k, v in seam.mean().items()}
 df = df.reset_index().merge(

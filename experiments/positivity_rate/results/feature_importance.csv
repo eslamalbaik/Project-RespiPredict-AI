@@ -1,0 +1,135 @@
+h,model,feature,importance,kind
+1,Ridge (F3),pos_lag0,0.03346,standardised coefficient
+1,Ridge (F3),pos_lag1,0.02218,standardised coefficient
+1,Ridge (F3),pos_lag2,0.02855,standardised coefficient
+1,Ridge (F3),pos_lag3,-0.01562,standardised coefficient
+1,Ridge (F3),pos_roll4,0.00699,standardised coefficient
+1,Ridge (F3),pos_diff1,0.01759,standardised coefficient
+1,Ridge (F3),obs_missing,-0.0015,standardised coefficient
+1,Ridge (F3),covid,-0.0024,standardised coefficient
+1,Ridge (F3),share_A_lag0,0.00981,standardised coefficient
+1,Ridge (F3),share_A_roll4,-0.0055,standardised coefficient
+1,Ridge (F3),log_tests_lag0,-0.00322,standardised coefficient
+1,Ridge (F3),tests_growth,0.00108,standardised coefficient
+1,Ridge (F3),temp_anom,-0.00347,standardised coefficient
+1,Ridge (F3),hum_anom,-0.00437,standardised coefficient
+1,Ridge (F3),temp_anom_roll4,0.00288,standardised coefficient
+1,Ridge (F3),hum_anom_roll4,0.00068,standardised coefficient
+1,Ridge (F3),woy_sin,-0.00548,standardised coefficient
+1,Ridge (F3),woy_cos,0.00241,standardised coefficient
+1,Ridge (F3),missingindicator_pos_lag0,-0.0015,standardised coefficient
+1,Ridge (F3),missingindicator_pos_lag1,-0.00854,standardised coefficient
+1,Ridge (F3),missingindicator_pos_lag2,-0.01239,standardised coefficient
+1,Ridge (F3),missingindicator_pos_lag3,0.00226,standardised coefficient
+1,Ridge (F3),missingindicator_pos_roll4,-0.00477,standardised coefficient
+1,Ridge (F3),missingindicator_pos_diff1,0.01506,standardised coefficient
+1,Ridge (F3),missingindicator_share_A_lag0,-0.00374,standardised coefficient
+1,Ridge (F3),missingindicator_share_A_roll4,0.00097,standardised coefficient
+1,HistGBM (F3),pos_lag0,5.66637,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),pos_lag1,0.23356,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),pos_lag2,0.97272,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),pos_lag3,0.08169,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),pos_roll4,0.53511,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),pos_diff1,0.21634,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),obs_missing,0.0,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),covid,0.0,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),share_A_lag0,0.23298,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),share_A_roll4,0.21925,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),log_tests_lag0,0.84136,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),tests_growth,0.13141,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),temp_anom,0.3427,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),hum_anom,0.2932,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),temp_anom_roll4,0.19794,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),hum_anom_roll4,0.29393,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),woy_sin,0.82087,"mean |SHAP| (pp), test rows"
+1,HistGBM (F3),woy_cos,0.23838,"mean |SHAP| (pp), test rows"
+2,Ridge (F3),pos_lag0,0.02096,standardised coefficient
+2,Ridge (F3),pos_lag1,0.01832,standardised coefficient
+2,Ridge (F3),pos_lag2,0.0071,standardised coefficient
+2,Ridge (F3),pos_lag3,-0.00288,standardised coefficient
+2,Ridge (F3),pos_roll4,0.01222,standardised coefficient
+2,Ridge (F3),pos_diff1,0.00406,standardised coefficient
+2,Ridge (F3),obs_missing,0.00126,standardised coefficient
+2,Ridge (F3),covid,-0.00313,standardised coefficient
+2,Ridge (F3),share_A_lag0,0.0039,standardised coefficient
+2,Ridge (F3),share_A_roll4,0.00246,standardised coefficient
+2,Ridge (F3),log_tests_lag0,-0.00367,standardised coefficient
+2,Ridge (F3),tests_growth,0.00498,standardised coefficient
+2,Ridge (F3),temp_anom,-0.00549,standardised coefficient
+2,Ridge (F3),hum_anom,-0.00455,standardised coefficient
+2,Ridge (F3),temp_anom_roll4,0.00426,standardised coefficient
+2,Ridge (F3),hum_anom_roll4,-0.00015,standardised coefficient
+2,Ridge (F3),woy_sin,-0.00822,standardised coefficient
+2,Ridge (F3),woy_cos,0.00584,standardised coefficient
+2,Ridge (F3),missingindicator_pos_lag0,0.00126,standardised coefficient
+2,Ridge (F3),missingindicator_pos_lag1,-0.00303,standardised coefficient
+2,Ridge (F3),missingindicator_pos_lag2,-0.00389,standardised coefficient
+2,Ridge (F3),missingindicator_pos_lag3,0.0,standardised coefficient
+2,Ridge (F3),missingindicator_pos_roll4,0.00144,standardised coefficient
+2,Ridge (F3),missingindicator_pos_diff1,-0.00174,standardised coefficient
+2,Ridge (F3),missingindicator_share_A_lag0,-0.00343,standardised coefficient
+2,Ridge (F3),missingindicator_share_A_roll4,0.00144,standardised coefficient
+2,Ridge (F3),missingindicator_tests_growth,0.00077,standardised coefficient
+2,HistGBM (F3),pos_lag0,3.1551,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),pos_lag1,1.06148,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),pos_lag2,0.26196,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),pos_lag3,0.14514,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),pos_roll4,1.12196,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),pos_diff1,0.22257,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),obs_missing,0.0,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),covid,0.09761,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),share_A_lag0,0.53441,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),share_A_roll4,0.14416,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),log_tests_lag0,0.63154,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),tests_growth,0.14543,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),temp_anom,0.63134,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),hum_anom,0.75452,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),temp_anom_roll4,0.68725,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),hum_anom_roll4,0.52726,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),woy_sin,1.2442,"mean |SHAP| (pp), test rows"
+2,HistGBM (F3),woy_cos,0.28676,"mean |SHAP| (pp), test rows"
+4,Ridge (F3),pos_lag0,0.01588,standardised coefficient
+4,Ridge (F3),pos_lag1,0.01053,standardised coefficient
+4,Ridge (F3),pos_lag2,0.00737,standardised coefficient
+4,Ridge (F3),pos_lag3,0.00234,standardised coefficient
+4,Ridge (F3),pos_roll4,0.00955,standardised coefficient
+4,Ridge (F3),pos_diff1,0.01,standardised coefficient
+4,Ridge (F3),obs_missing,-0.00319,standardised coefficient
+4,Ridge (F3),covid,-0.01012,standardised coefficient
+4,Ridge (F3),share_A_lag0,0.00442,standardised coefficient
+4,Ridge (F3),share_A_roll4,0.0043,standardised coefficient
+4,Ridge (F3),log_tests_lag0,-0.00737,standardised coefficient
+4,Ridge (F3),tests_growth,0.0036,standardised coefficient
+4,Ridge (F3),temp_anom,-0.00138,standardised coefficient
+4,Ridge (F3),hum_anom,-0.00402,standardised coefficient
+4,Ridge (F3),temp_anom_roll4,0.01005,standardised coefficient
+4,Ridge (F3),hum_anom_roll4,0.00479,standardised coefficient
+4,Ridge (F3),woy_sin,-0.01176,standardised coefficient
+4,Ridge (F3),woy_cos,0.0072,standardised coefficient
+4,Ridge (F3),missingindicator_pos_lag0,-0.00319,standardised coefficient
+4,Ridge (F3),missingindicator_pos_lag1,-0.00254,standardised coefficient
+4,Ridge (F3),missingindicator_pos_lag2,-0.00341,standardised coefficient
+4,Ridge (F3),missingindicator_pos_lag3,-0.00058,standardised coefficient
+4,Ridge (F3),missingindicator_pos_roll4,-0.0047,standardised coefficient
+4,Ridge (F3),missingindicator_pos_diff1,-0.00072,standardised coefficient
+4,Ridge (F3),missingindicator_share_A_lag0,-0.00365,standardised coefficient
+4,Ridge (F3),missingindicator_share_A_roll4,0.00333,standardised coefficient
+4,Ridge (F3),missingindicator_tests_growth,-0.00127,standardised coefficient
+4,HistGBM (F3),pos_lag0,2.26831,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),pos_lag1,0.2167,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),pos_lag2,0.51272,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),pos_lag3,0.10834,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),pos_roll4,1.00942,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),pos_diff1,0.18411,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),obs_missing,0.0,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),covid,0.1988,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),share_A_lag0,0.45178,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),share_A_roll4,0.43319,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),log_tests_lag0,0.52376,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),tests_growth,0.09625,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),temp_anom,0.17957,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),hum_anom,0.52654,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),temp_anom_roll4,1.2765,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),hum_anom_roll4,0.5867,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),woy_sin,1.96732,"mean |SHAP| (pp), test rows"
+4,HistGBM (F3),woy_cos,0.80904,"mean |SHAP| (pp), test rows"

@@ -1,0 +1,715 @@
+{
+  "split": {
+    "train": "target < 2023-01-01",
+    "validation": "2023-01-01 .. 2023-12-31",
+    "test": ">= 2024-01-01 .. 2026-07-13"
+  },
+  "bootstrap_selected_test": [
+    {
+      "h": 1,
+      "config": "ARIMA [target_only, -]",
+      "MAE_model_pp": 1.9179,
+      "MAE_persistence_pp": 1.8036,
+      "skill_pct": -6.3351,
+      "diff_CI95_low": -0.052,
+      "diff_CI95_high": 0.2759,
+      "p_bootstrap": 0.1702,
+      "p_DM": 0.1576
+    },
+    {
+      "h": 2,
+      "config": "ARIMA [target_only, -]",
+      "MAE_model_pp": 3.0279,
+      "MAE_persistence_pp": 2.5716,
+      "skill_pct": -17.7423,
+      "diff_CI95_low": 0.1314,
+      "diff_CI95_high": 0.7919,
+      "p_bootstrap": 0.0062,
+      "p_DM": 0.0312
+    },
+    {
+      "h": 4,
+      "config": "ARIMA [target_only, -]",
+      "MAE_model_pp": 4.8001,
+      "MAE_persistence_pp": 4.2545,
+      "skill_pct": -12.8236,
+      "diff_CI95_low": -0.486,
+      "diff_CI95_high": 1.4366,
+      "p_bootstrap": 0.2656,
+      "p_DM": 0.3104
+    }
+  ],
+  "peaks_selected": [
+    {
+      "h": "1",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-10-30",
+      "pred_peak_pp": "30.403",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-3.011",
+      "error_at_actual_peak_week_pp": "-5.034"
+    },
+    {
+      "h": "1",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-03",
+      "pred_peak_pp": "28.698",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-2.476",
+      "error_at_actual_peak_week_pp": "-8.847"
+    },
+    {
+      "h": "1",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-03",
+      "pred_peak_pp": "33.649",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "-3.12",
+      "error_at_actual_peak_week_pp": "-7.216"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-10-30",
+      "pred_peak_pp": "33.415",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-2.337"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-03",
+      "pred_peak_pp": "31.174",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-7.552"
+    },
+    {
+      "h": "1",
+      "model": "persistence",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-03",
+      "pred_peak_pp": "36.768",
+      "peak_timing_error_weeks": "1",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-4.67"
+    },
+    {
+      "h": "2",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-06",
+      "pred_peak_pp": "27.52",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "-5.895",
+      "error_at_actual_peak_week_pp": "-9.814"
+    },
+    {
+      "h": "2",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-10",
+      "pred_peak_pp": "26.167",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "-5.006",
+      "error_at_actual_peak_week_pp": "-11.56"
+    },
+    {
+      "h": "2",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-10",
+      "pred_peak_pp": "30.507",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "-6.262",
+      "error_at_actual_peak_week_pp": "-12.555"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-06",
+      "pred_peak_pp": "33.415",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-5.317"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-10",
+      "pred_peak_pp": "31.174",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-8.554"
+    },
+    {
+      "h": "2",
+      "model": "persistence",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-10",
+      "pred_peak_pp": "36.768",
+      "peak_timing_error_weeks": "2",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-8.226"
+    },
+    {
+      "h": "4",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-20",
+      "pred_peak_pp": "23.132",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-10.283",
+      "error_at_actual_peak_week_pp": "-19.561"
+    },
+    {
+      "h": "4",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-24",
+      "pred_peak_pp": "22.34",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-8.834",
+      "error_at_actual_peak_week_pp": "-18.628"
+    },
+    {
+      "h": "4",
+      "model": "selected: ARIMA [target_only, -]",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-24",
+      "pred_peak_pp": "25.721",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "-11.048",
+      "error_at_actual_peak_week_pp": "-25.087"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2023/24",
+      "period": "validation",
+      "actual_peak_week": "2023-10-23",
+      "actual_peak_pp": "33.415",
+      "pred_peak_week": "2023-11-20",
+      "pred_peak_pp": "33.415",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-17.004"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2024/25",
+      "period": "test",
+      "actual_peak_week": "2025-01-27",
+      "actual_peak_pp": "31.174",
+      "pred_peak_week": "2025-02-24",
+      "pred_peak_pp": "31.174",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-16.977"
+    },
+    {
+      "h": "4",
+      "model": "persistence",
+      "season": "2025/26",
+      "period": "test",
+      "actual_peak_week": "2025-10-27",
+      "actual_peak_pp": "36.768",
+      "pred_peak_week": "2025-11-24",
+      "pred_peak_pp": "36.768",
+      "peak_timing_error_weeks": "4",
+      "peak_magnitude_error_pp": "0.0",
+      "error_at_actual_peak_week_pp": "-24.07"
+    }
+  ],
+  "conformal_selected": [
+    {
+      "h": 1,
+      "model": "ARIMA [target_only, -]",
+      "method": "static (calibrated on 2023)",
+      "nominal": 0.8,
+      "coverage": 0.902,
+      "coverage_top25pct_weeks": 0.735,
+      "coverage_other_weeks": 0.96,
+      "mean_width_pp": 7.893,
+      "n": 133
+    },
+    {
+      "h": 1,
+      "model": "ARIMA [target_only, -]",
+      "method": "rolling (last 52 realised)",
+      "nominal": 0.8,
+      "coverage": 0.842,
+      "coverage_top25pct_weeks": 0.588,
+      "coverage_other_weeks": 0.929,
+      "mean_width_pp": 6.571,
+      "n": 133
+    },
+    {
+      "h": 1,
+      "model": "ARIMA [target_only, -]",
+      "method": "static (calibrated on 2023)",
+      "nominal": 0.95,
+      "coverage": 0.962,
+      "coverage_top25pct_weeks": 0.882,
+      "coverage_other_weeks": 0.99,
+      "mean_width_pp": 12.804,
+      "n": 133
+    },
+    {
+      "h": 1,
+      "model": "ARIMA [target_only, -]",
+      "method": "rolling (last 52 realised)",
+      "nominal": 0.95,
+      "coverage": 0.97,
+      "coverage_top25pct_weeks": 0.882,
+      "coverage_other_weeks": 1.0,
+      "mean_width_pp": 12.947,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "model": "ARIMA [target_only, -]",
+      "method": "static (calibrated on 2023)",
+      "nominal": 0.8,
+      "coverage": 0.85,
+      "coverage_top25pct_weeks": 0.559,
+      "coverage_other_weeks": 0.949,
+      "mean_width_pp": 10.084,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "model": "ARIMA [target_only, -]",
+      "method": "rolling (last 52 realised)",
+      "nominal": 0.8,
+      "coverage": 0.842,
+      "coverage_top25pct_weeks": 0.529,
+      "coverage_other_weeks": 0.949,
+      "mean_width_pp": 9.885,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "model": "ARIMA [target_only, -]",
+      "method": "static (calibrated on 2023)",
+      "nominal": 0.95,
+      "coverage": 0.962,
+      "coverage_top25pct_weeks": 0.853,
+      "coverage_other_weeks": 1.0,
+      "mean_width_pp": 18.863,
+      "n": 133
+    },
+    {
+      "h": 2,
+      "model": "ARIMA [target_only, -]",
+      "method": "rolling (last 52 realised)",
+      "nominal": 0.95,
+      "coverage": 0.932,
+      "coverage_top25pct_weeks": 0.765,
+      "coverage_other_weeks": 0.99,
+      "mean_width_pp": 17.613,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "model": "ARIMA [target_only, -]",
+      "method": "static (calibrated on 2023)",
+      "nominal": 0.8,
+      "coverage": 0.797,
+      "coverage_top25pct_weeks": 0.529,
+      "coverage_other_weeks": 0.889,
+      "mean_width_pp": 11.355,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "model": "ARIMA [target_only, -]",
+      "method": "rolling (last 52 realised)",
+      "nominal": 0.8,
+      "coverage": 0.827,
+      "coverage_top25pct_weeks": 0.529,
+      "coverage_other_weeks": 0.929,
+      "mean_width_pp": 13.145,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "model": "ARIMA [target_only, -]",
+      "method": "static (calibrated on 2023)",
+      "nominal": 0.95,
+      "coverage": 0.962,
+      "coverage_top25pct_weeks": 0.853,
+      "coverage_other_weeks": 1.0,
+      "mean_width_pp": 26.804,
+      "n": 133
+    },
+    {
+      "h": 4,
+      "model": "ARIMA [target_only, -]",
+      "method": "rolling (last 52 realised)",
+      "nominal": 0.95,
+      "coverage": 0.902,
+      "coverage_top25pct_weeks": 0.676,
+      "coverage_other_weeks": 0.98,
+      "mean_width_pp": 25.042,
+      "n": 133
+    }
+  ],
+  "grouped_importance": [
+    {
+      "h": 1,
+      "model": "Ridge (F3)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 4.4468,
+      "sd_pp": 0.3007
+    },
+    {
+      "h": 1,
+      "model": "Ridge (F3)",
+      "group": "A/B composition",
+      "MAE_increase_pp": -0.0066,
+      "sd_pp": 0.032
+    },
+    {
+      "h": 1,
+      "model": "Ridge (F3)",
+      "group": "testing volume",
+      "MAE_increase_pp": 0.003,
+      "sd_pp": 0.0072
+    },
+    {
+      "h": 1,
+      "model": "Ridge (F3)",
+      "group": "weather",
+      "MAE_increase_pp": 0.0651,
+      "sd_pp": 0.0412
+    },
+    {
+      "h": 1,
+      "model": "Ridge (F3)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.0802,
+      "sd_pp": 0.0489
+    },
+    {
+      "h": 1,
+      "model": "Ridge (F3)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 1,
+      "model": "HistGBM (F3)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 4.311,
+      "sd_pp": 0.3476
+    },
+    {
+      "h": 1,
+      "model": "HistGBM (F3)",
+      "group": "A/B composition",
+      "MAE_increase_pp": 0.0813,
+      "sd_pp": 0.04
+    },
+    {
+      "h": 1,
+      "model": "HistGBM (F3)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0052,
+      "sd_pp": 0.0233
+    },
+    {
+      "h": 1,
+      "model": "HistGBM (F3)",
+      "group": "weather",
+      "MAE_increase_pp": 0.015,
+      "sd_pp": 0.0594
+    },
+    {
+      "h": 1,
+      "model": "HistGBM (F3)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.3985,
+      "sd_pp": 0.0814
+    },
+    {
+      "h": 1,
+      "model": "HistGBM (F3)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 2,
+      "model": "Ridge (F3)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 2.5829,
+      "sd_pp": 0.2371
+    },
+    {
+      "h": 2,
+      "model": "Ridge (F3)",
+      "group": "A/B composition",
+      "MAE_increase_pp": 0.1365,
+      "sd_pp": 0.0294
+    },
+    {
+      "h": 2,
+      "model": "Ridge (F3)",
+      "group": "testing volume",
+      "MAE_increase_pp": 0.0275,
+      "sd_pp": 0.0229
+    },
+    {
+      "h": 2,
+      "model": "Ridge (F3)",
+      "group": "weather",
+      "MAE_increase_pp": 0.1036,
+      "sd_pp": 0.0457
+    },
+    {
+      "h": 2,
+      "model": "Ridge (F3)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.3266,
+      "sd_pp": 0.0717
+    },
+    {
+      "h": 2,
+      "model": "Ridge (F3)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 2,
+      "model": "HistGBM (F3)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 2.8668,
+      "sd_pp": 0.2352
+    },
+    {
+      "h": 2,
+      "model": "HistGBM (F3)",
+      "group": "A/B composition",
+      "MAE_increase_pp": 0.207,
+      "sd_pp": 0.0582
+    },
+    {
+      "h": 2,
+      "model": "HistGBM (F3)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0637,
+      "sd_pp": 0.0335
+    },
+    {
+      "h": 2,
+      "model": "HistGBM (F3)",
+      "group": "weather",
+      "MAE_increase_pp": -0.1311,
+      "sd_pp": 0.1034
+    },
+    {
+      "h": 2,
+      "model": "HistGBM (F3)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.2719,
+      "sd_pp": 0.1165
+    },
+    {
+      "h": 2,
+      "model": "HistGBM (F3)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 4,
+      "model": "Ridge (F3)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 1.2097,
+      "sd_pp": 0.1976
+    },
+    {
+      "h": 4,
+      "model": "Ridge (F3)",
+      "group": "A/B composition",
+      "MAE_increase_pp": 0.1794,
+      "sd_pp": 0.0275
+    },
+    {
+      "h": 4,
+      "model": "Ridge (F3)",
+      "group": "testing volume",
+      "MAE_increase_pp": -0.0058,
+      "sd_pp": 0.0189
+    },
+    {
+      "h": 4,
+      "model": "Ridge (F3)",
+      "group": "weather",
+      "MAE_increase_pp": 0.0543,
+      "sd_pp": 0.0526
+    },
+    {
+      "h": 4,
+      "model": "Ridge (F3)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.4732,
+      "sd_pp": 0.0842
+    },
+    {
+      "h": 4,
+      "model": "Ridge (F3)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    },
+    {
+      "h": 4,
+      "model": "HistGBM (F3)",
+      "group": "positivity lags",
+      "MAE_increase_pp": 1.2665,
+      "sd_pp": 0.2634
+    },
+    {
+      "h": 4,
+      "model": "HistGBM (F3)",
+      "group": "A/B composition",
+      "MAE_increase_pp": -0.3221,
+      "sd_pp": 0.0682
+    },
+    {
+      "h": 4,
+      "model": "HistGBM (F3)",
+      "group": "testing volume",
+      "MAE_increase_pp": 0.0537,
+      "sd_pp": 0.0202
+    },
+    {
+      "h": 4,
+      "model": "HistGBM (F3)",
+      "group": "weather",
+      "MAE_increase_pp": -0.1153,
+      "sd_pp": 0.1086
+    },
+    {
+      "h": 4,
+      "model": "HistGBM (F3)",
+      "group": "seasonality",
+      "MAE_increase_pp": 0.6757,
+      "sd_pp": 0.1634
+    },
+    {
+      "h": 4,
+      "model": "HistGBM (F3)",
+      "group": "COVID flag",
+      "MAE_increase_pp": 0.0,
+      "sd_pp": 0.0
+    }
+  ],
+  "weather_anomaly_by_source": {
+    "noaa": {
+      "temp_anom_mean": 0.038,
+      "temp_anom_std": 1.299,
+      "hum_anom_mean": 0.125,
+      "hum_anom_std": 5.573
+    },
+    "open-meteo": {
+      "temp_anom_mean": 0.144,
+      "temp_anom_std": 0.977,
+      "hum_anom_mean": 0.025,
+      "hum_anom_std": 5.901
+    }
+  },
+  "reporting_delay": {
+    "last_week_in_data": "2026-07-13",
+    "last8_specimens": [
+      572,
+      658,
+      591,
+      609,
+      631,
+      684,
+      826,
+      746
+    ],
+    "same_weeks_previous_year": [
+      576,
+      357,
+      349,
+      563,
+      556,
+      593,
+      695,
+      758
+    ],
+    "median_specimens_2025": 769.0,
+    "note": "Snapshot of FluNet downloaded once; values are as finally reported (no vintages). A drop in the last weeks relative to the same weeks a year before would indicate incomplete, still-backfilling reports.",
+    "last8_ratio_to_previous_year": [
+      0.99,
+      1.84,
+      1.69,
+      1.08,
+      1.13,
+      1.15,
+      1.19,
+      0.98
+    ]
+  }
+}
