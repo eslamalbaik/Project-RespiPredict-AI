@@ -47,6 +47,7 @@ and 2019–2021 (Open-Meteo). `test_no_leakage.py` checks each of these rules au
 | `experiments/positivity_rate/figures/` | architecture, split timeline and LSTM diagrams |
 | `experiments/positivity_rate/RESULTS_FOR_REPORT_AR.md` | results summary mapped to the supervisor's comments |
 | `dashboard/` | Streamlit dashboard; screenshots are in `dashboard/screenshots/` |
+| `notebooks/respipredict-ai-v3.ipynb` | the same pipeline as one Kaggle notebook (how to upload: `notebooks/README.md`) |
 | `Data Set/` | raw WHO FluNet export, weekly weather, the final dataset `v2/flu_weekly_v2.csv` |
 | root `*.py` (`train_lstm.py`, `train_random_forest.py`, ...) | **v1 scripts, superseded** (they leak future information; kept only for the record) |
 
